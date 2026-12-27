@@ -1,0 +1,162 @@
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cuchipuy | Audio Tour Patrimonial - Fundación Omar Ramírez Véliz</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/css/hito-cabecera.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&#x26;display=swap&#x26;icon_names=agriculture,auto_stories,castle,church,eco,headphones,landscape,location_on,museum,schedule,train" rel="stylesheet">
+
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(180, 143, 50, 0.4); }
+    50%       { box-shadow: 0 0 0 12px rgba(180, 143, 50, 0); }
+  }
+  .pulse-cta { animation: pulse-gold 2.5s infinite; }
+</style>
+
+
+
+<section class="relative min-h-[85vh] md:min-h-[90vh] flex items-center w-full">
+  <div class="relative z-10 w-full px-4 md:px-8 lg:px-12 py-8 md:py-12">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Toggle ES / EN — desktop -->
+      <div class="hidden md:block absolute top-6 right-6 lg:top-10 lg:right-10 z-20">
+        <div class="flex bg-white/10 backdrop-blur-md border-2 border-white/30 rounded-full p-1">
+          <button id="btn-es-d" onclick="setLang(&#x27;es&#x27;)" class="px-4 py-1.5 rounded-full text-sm font-bold tracking-wide transition-all">ES</button>
+          <button id="btn-en-d" onclick="setLang(&#x27;en&#x27;)" class="px-4 py-1.5 rounded-full text-sm font-bold tracking-wide transition-all">EN</button>
+        </div>
+      </div>
+
+      <!-- Toggle ES / EN — mobile -->
+      <div class="md:hidden mb-6">
+        <div class="flex bg-white/10 backdrop-blur-md border-2 border-white/30 rounded-full p-1 w-fit mx-auto">
+          <button id="btn-es-m" onclick="setLang(&#x27;es&#x27;)" class="px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all">ES</button>
+          <button id="btn-en-m" onclick="setLang(&#x27;en&#x27;)" class="px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all">EN</button>
+        </div>
+      </div>
+
+      <!-- Badge -->
+      <div class="flex justify-center md:justify-start mb-6">
+        <span class="inline-flex items-center gap-2 bg-heritage-gold text-white px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wider">
+          <span class="material-symbols-outlined" style="font-size:18px;">location_on</span>
+          <span data-es="Hito Patrimonial · Audio Tour" data-en="Heritage Site · Audio Tour">Hito Patrimonial · Audio Tour</span>
+        </span>
+      </div>
+
+      <!-- Título -->
+      <h1 class="font-body text-white drop-shadow-lg text-center md:text-left mb-4" style="font-size: clamp(36px, 6vw, 56px); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em;">
+        <span data-es="Cuchipuy: El Lugar" data-en="Cuchipuy: The Place">Cuchipuy: El Lugar</span><br>
+        <span class="text-heritage-gold" data-es="del Retorno" data-en="of Return">del Retorno</span>
+      </h1>
+
+      <!-- Subtítulo -->
+      <p class="font-body text-white opacity-90 drop-shadow-md mb-8 md:mb-10 max-w-2xl mx-auto md:mx-0 text-center md:text-left" style="font-size: clamp(18px, 2.5vw, 22px); line-height: 1.6;" data-es="Hace más de 8.000 años, un chuzo atravesó un cráneo y reveló uno de los cementerios más antiguos de América. Aquí descansan los primeros pobladores del Holoceno, guardianes silenciosos del valle de Tagua Tagua." data-en="Over 8,000 years ago, a spear pierced a skull and revealed one of the oldest cemeteries in the Americas. Here rest the first settlers of the Holocene, silent guardians of the Tagua Tagua valley.">
+        Hace más de <span style="color:#B48F32;font-weight:600;">8.000 años</span>, un chuzo atravesó un cráneo y reveló uno de los cementerios más antiguos de América. Aquí descansan los primeros pobladores del Holoceno, guardianes silenciosos del valle de Tagua Tagua.
+      </p>
+
+      <!-- CTA -->
+      <div class="flex justify-center md:justify-start mb-10">
+        <button id="cta-btn" class="pulse-cta flex items-center justify-center gap-2 bg-heritage-gold text-white font-bold px-8 py-4 rounded-lg hover:opacity-90 transition-all shadow-lg w-full md:w-auto" style="font-size: 18px; letter-spacing: 0.02em; border: none; cursor: pointer;">
+          <span class="material-symbols-outlined" style="font-variation-settings:&#x27;FILL&#x27; 1,&#x27;wght&#x27; 400,&#x27;GRAD&#x27; 0,&#x27;opsz&#x27; 48;">headphones</span>
+          <span data-es="Escuchar el audio tour" data-en="Listen to the audio tour">Escuchar el audio tour</span>
+        </button>
+      </div>
+
+      <!-- Info chips -->
+      <div class="flex flex-wrap justify-center md:justify-start gap-4 md:gap-6 text-white opacity-80" style="font-size: 15px;">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">schedule</span>
+          <span data-es="2:28 min de audio" data-en="2:34 min audio">2:28 min de audio</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">auto_stories</span>
+          <span data-es="Orígenes ancestrales" data-en="Ancestral origins">Orígenes ancestrales</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">headphones</span>
+          <span data-es="Disponible en ES/EN" data-en="Available in ES/EN">Disponible en ES/EN</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // ── IDIOMA ────────────────────────────────────────────────────────────────
+  var lang = localStorage.getItem('audioTourLangCuchipuy') || 'es';
+
+  function setLang(l) {
+    lang = l;
+    localStorage.setItem('audioTourLangCuchipuy', l);
+    document.documentElement.lang = l;
+
+    document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+
+    ['es', 'en'].forEach(function(code) {
+      var btnD = document.getElementById('btn-' + code + '-d');
+      var btnM = document.getElementById('btn-' + code + '-m');
+      var activeClass   = 'bg-white text-heritage-gold';
+      var inactiveClass = 'text-white hover:bg-white/20';
+      if (btnD) btnD.className = 'px-4 py-1.5 rounded-full text-sm font-bold tracking-wide transition-all ' + (code === l ? activeClass : inactiveClass);
+      if (btnM) btnM.className = 'px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all '   + (code === l ? activeClass : inactiveClass);
+    });
+
+    var playerEs = document.getElementById('player-cuchipuy-es');
+    var playerEn = document.getElementById('player-cuchipuy-en');
+    if (playerEs && playerEn) {
+      if (l === 'es') { playerEs.classList.remove('hidden'); playerEn.classList.add('hidden'); }
+      else            { playerEs.classList.add('hidden');    playerEn.classList.remove('hidden'); }
+    }
+
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'audioTourLangCuchipuy', lang: l }, '*');
+      }
+      document.querySelectorAll('iframe').forEach(function(iframe) {
+        try { iframe.contentWindow.postMessage({ type: 'audioTourLangCuchipuy', lang: l }, '*'); } catch(e) {}
+      });
+    } catch(e) {}
+  }
+
+  // ── BOTÓN CTA: scroll suave a #audiocuchipuy ─────────────────────────────
+  document.getElementById('cta-btn').addEventListener('click', function() {
+    var target = document.getElementById('audiocuchipuy') ||
+                 document.getElementById('audio-players');
+
+    if (target) {
+      var headerOffset = 80;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      return;
+    }
+
+    if (window.self !== window.top) {
+      window.top.location.href = 'https://omarramirez.cl/cuchipuy#audiocuchipuy';
+      return;
+    }
+
+    window.location.href = 'https://omarramirez.cl/cuchipuy#audiocuchipuy';
+  });
+
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'audioTourLangCuchipuy' && (e.data.lang === 'es' || e.data.lang === 'en')) {
+      setLang(e.data.lang);
+    }
+  });
+
+  setLang(lang);
+</script>
+

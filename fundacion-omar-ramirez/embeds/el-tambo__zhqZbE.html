@@ -1,0 +1,627 @@
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Tambo – Sección Audio + Historia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/css/hito-contenido.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,1,0&#x26;display=swap&#x26;icon_names=account_balance,agriculture,arrow_forward,auto_stories,bakery_dining,bar_chart,celebration,church,coffee,cookie,directions_car,do_not_touch,eco,expand_more,explore,forward_10,groups,headphones,hide_source,hiking,hotel,info,kayaking,landscape,location_city,map,menu_book,museum,nights_stay,park,pause,pedal_bike,person,photo_camera,play_arrow,pool,public,replay_10,restaurant,safety_divider,school,shield,skull,store,terrain,train,volume_off,water,water_drop" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #fdf8f8;
+    color: #1c1b1b;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+
+  section {
+    width: 100%;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .inner {
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .inner-wide {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .msi {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal; font-style: normal;
+    font-size: 24px; line-height: 1;
+    display: inline-block; vertical-align: middle;
+    text-transform: none; letter-spacing: normal;
+    white-space: nowrap; direction: ltr;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .eyebrow .line { display: block; width: 40px; height: 2px; background: #B48F32; }
+  .eyebrow .lbl {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #B48F32;
+  }
+
+  .progress-bar {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 5px; border-radius: 99px;
+    background: linear-gradient(to right, #B48F32 var(--prog, 0%), #e0dbd9 var(--prog, 0%));
+    outline: none; cursor: pointer; display: block; margin-bottom: 10px;
+  }
+  .progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px; background: #B48F32; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(180,143,50,0.45); transition: transform 0.2s;
+  }
+  .progress-bar::-webkit-slider-thumb:hover { transform: scale(1.25); }
+  .progress-bar::-moz-range-thumb {
+    width: 18px; height: 18px; background: #B48F32;
+    border-radius: 50%; border: none; cursor: pointer;
+  }
+
+  .play-btn {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: #1c1b1b; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+  }
+  .play-btn:hover {
+    background: linear-gradient(135deg, #B48F32, #d4a84a);
+    transform: scale(1.08); box-shadow: 0 8px 24px rgba(180,143,50,0.45);
+  }
+  .play-btn:active { transform: scale(0.95); }
+
+  .ctrl-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #fff; border: 1.5px solid rgba(180,143,50,0.25);
+    color: #5a5958; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .ctrl-btn:hover { background: #B48F32; color: #fff; border-color: #B48F32; transform: scale(1.08); }
+
+  .relato-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 13px 18px;
+    border: 1.5px solid #B48F32; border-radius: 10px;
+    background: transparent; color: #B48F32;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.03em;
+    cursor: pointer; transition: all 0.25s ease; text-align: left;
+  }
+  .relato-btn:hover { background: #B48F32; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(180,143,50,0.3); }
+  .relato-btn .arrow { margin-left: auto; transition: transform 0.3s; }
+  .relato-btn.open .arrow { transform: rotate(180deg); }
+  .relato-box {
+    display: none; margin-top: 14px; padding: 22px 24px;
+    background: #fff; border-radius: 12px;
+    border-left: 4px solid #B48F32;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeDown 0.35s ease;
+  }
+  .relato-box.open { display: block; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .relato-box p { font-size: 15px; line-height: 1.85; color: #2c2c2c; margin-bottom: 14px; }
+  .relato-box p:last-child { margin-bottom: 0; }
+  .relato-box strong { color: #1c1b1b; font-weight: 700; }
+
+  .activity-card {
+    background: #fff; border-radius: 14px; padding: 22px;
+    border: 1.5px solid rgba(180,143,50,0.15);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(180,143,50,0.15); }
+
+  .stat-card {
+    background: #fff; border-radius: 14px; padding: 20px;
+    border: 1.5px solid rgba(180,143,50,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: "Source Serif 4", serif;
+    font-size: 36px; font-weight: 700; color: #B48F32; line-height: 1;
+  }
+  .stats-toggle-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; background: transparent;
+    border: 2px solid #B48F32; border-radius: 10px;
+    color: #B48F32; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.3s ease;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+  .stats-toggle-btn:hover { background: #B48F32; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(180,143,50,0.3); }
+  .stats-toggle-btn .arrow-icon { transition: transform 0.3s ease; }
+  .stats-toggle-btn.open .arrow-icon { transform: rotate(180deg); }
+  .stats-container {
+    max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+    margin-top: 0;
+  }
+  .stats-container.open { max-height: 600px; opacity: 1; margin-top: 24px; }
+</style>
+
+
+
+<!-- ══════════════════════════════════════
+     AUDIO PLAYERS
+══════════════════════════════════════ -->
+<section id="audiotambo" style="background:#fdf8f8; padding-top:40px; padding-bottom:32px;">
+  <div class="inner">
+
+    <div style="text-align:center; margin-bottom:40px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Audio Tour" data-en="Audio Tour">Audio Tour</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif; font-size:clamp(26px,4vw,36px); font-weight:700; color:#1c1b1b; margin-bottom:12px;" data-es="Descubre El Tambo" data-en="Discover El Tambo">Descubre El Tambo</h2>
+      <p style="color:#5a5958; font-size:clamp(15px,2vw,18px); max-width:520px; margin:0 auto; line-height:1.6;" data-es="Escucha la historia de cómo un latifundio se transformó en cooperativa o lee el relato completo a continuación." data-en="Listen to the story of how a landed estate became a cooperative or read the full narrative below.">
+        Escucha la historia de cómo un latifundio se transformó en cooperativa o lee el relato completo a continuación.
+      </p>
+    </div>
+
+    <!-- PLAYER ES -->
+    <div id="player-tambo-es" style="margin-bottom:20px;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">El Tambo</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Español · Narración completa" data-en="Spanish · Full narration">Español · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-tambo-es" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/el-tambo-0G7ytnDQMTIS38FQ.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-tambo-es" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-tambo-es">0:00</span><span id="dur-tambo-es">3:09</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;tambo-es&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;tambo-es&#x27;)"><span class="msi" id="playicon-tambo-es" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;tambo-es&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-tambo-es" onclick="toggleRelato(&#x27;tambo-es&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Leer relato completo</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-tambo-es">
+            <p>Antiguamente El Tambo se extendía desde Pelequén hasta Los Rastrojos, absorbiendo fundos como San Alberto, Santa Inés y El Naranjal. Su último dueño privado fue <strong>don Francisco Joglar de la Prida</strong>. Bajo su administración regía el modelo de latifundio: un sistema de patrón y peonaje donde la jerarquía marcaba cada jornada. Desde la casa patronal se dictaban las reglas; en los campos, se obedecía. La tierra generaba abundancia, pero la dignidad, la estabilidad y los derechos eran privilegios de pocos.</p>
+            <p><strong>Todo cambió en 1939.</strong></p>
+            <p>El Estado chileno adquirió la hacienda. Detrás de esa decisión estaba la visión del presidente <strong>Pedro Aguirre Cerda</strong>, maestro de vocación y precursor de una transformación agraria concreta. Su propuesta era directa: llevar educación técnica, justicia social y herramientas modernas a quienes trabajaban la tierra. A través de la <strong>Caja de Colonización Agrícola</strong>, impulsó la creación de la Colonia Pedro Aguirre Cerda, con un objetivo claro: romper con el latifundio y organizar a los campesinos en cooperativa.</p>
+            <p>Así, por primera vez en la zona, las familias dejaron de ser arrendatarias para convertirse en socias. Compartieron maquinaria, semillas, créditos y decisiones. La Caja coordinó el proceso, pero el motor real fue la comunidad: hombres y mujeres que aprendieron a administrar su propio futuro.</p>
+            <p>Junto a la cooperativa, nació la <strong>Escuela Granja</strong>. Un aula abierta donde la lección se dictaba entre surcos y canales de riego. Allí se enseñaba mecanización agrícola, rotación de cultivos, forestación para combatir la erosión y los principios del cooperativismo. Aguirre Cerda lo tenía claro: sin educación técnica, cualquier cambio en el campo era solo un decreto.</p>
+            <p>De los <strong>200 socios originales, quedan 50 activos</strong>. La cooperativa mantiene su funcionamiento activo, preservando el modelo de gestión colectiva que nació en estas tierras. Y la Escuela Granja, aquel espacio de aprendizaje a cielo abierto, hoy perdura transformada en el <strong>Liceo Agrícola del Tambo</strong>, donde jóvenes siguen formándose con técnica, cooperativismo y vocación por el campo. Desde esta plaza, el eco de esa transformación resuena en la memoria de quienes construyeron un futuro más digno con sus propias manos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYER EN -->
+    <div id="player-tambo-en" style="margin-bottom:20px; display:none;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">El Tambo</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Inglés · Narración completa" data-en="English · Full narration">Inglés · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-tambo-en" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/el-tambo-V5k5vanXFEe0LK6W.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-tambo-en" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-tambo-en">0:00</span><span id="dur-tambo-en">1:34</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;tambo-en&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;tambo-en&#x27;)"><span class="msi" id="playicon-tambo-en" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;tambo-en&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-tambo-en" onclick="toggleRelato(&#x27;tambo-en&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Read the full story</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-tambo-en">
+            <p>In the old days, El Tambo was a vast <strong>latifundio</strong> (landed estate) where the word of the owner was law. Under this system, hierarchy marked every workday, and while the land generated abundance, dignity and rights were privileges for few.</p>
+            <p><strong>Everything changed in 1939.</strong></p>
+            <p>The Chilean State acquired the hacienda, driven by the vision of President <strong>Pedro Aguirre Cerda</strong>, who sought to bring technical education and social justice to the workers. Through the Agricultural Colonization Bank, the community formed a cooperative, and for the first time, families became partners rather than tenants.</p>
+            <p>Alongside it, the <strong>Farm School</strong> (Escuela Granja) was born—an open-air classroom where agricultural science met cooperativism. Aguirre Cerda believed that without education, any change in the countryside was merely a decree.</p>
+            <p>Today, that legacy lives on in the <strong>El Tambo Agricultural High School</strong> and the <strong>50 active members</strong> of the cooperative who continue to build a dignified future with their own hands.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ¿SABÍAS QUÉ? + PARA TU VISITA
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(180deg,#fdf8f8 0%,#f4f0ef 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+
+    <div style="display:grid; grid-template-columns:1fr; gap:32px;">
+      <style>@media(min-width:768px){.info-grid{grid-template-columns:1fr 1fr !important;}}</style>
+      <div class="info-grid" style="display:grid;grid-template-columns:1fr;gap:32px;align-items:stretch;">
+
+        <!-- ¿Sabías qué? -->
+        <div style="border-radius:16px;padding:24px;color:#fff;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);box-shadow:0 6px 24px rgba(0,0,0,0.2);display:flex;flex-direction:column;justify-content:center;">
+          <span class="msi" style="color:#B48F32;font-size:30px;display:block;margin-bottom:12px;">auto_stories</span>
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:20px;font-weight:700;margin-bottom:8px;" data-es="¿Sabías qué?" data-en="Did You Know?">¿Sabías qué?</h4>
+          <p style="color:rgba(255,255,255,0.8);font-size:14px;line-height:1.7;margin:0;" data-es="El Tambo pasó de 200 socios originales en 1939 a 50 socios activos hoy. La cooperativa sigue funcionando con el mismo modelo de gestión colectiva que nació en estas tierras hace más de 85 años." data-en="El Tambo went from 200 original partners in 1939 to 50 active partners today. The cooperative still operates with the same collective management model that was born on these lands over 85 years ago.">
+            El Tambo pasó de <span style="color:#B48F32;font-weight:600;">200 socios</span> originales en 1939 a 50 socios activos hoy. La cooperativa sigue funcionando con el mismo modelo de gestión colectiva que nació en estas tierras hace más de 85 años.
+          </p>
+        </div>
+
+        <!-- Para tu visita -->
+        <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:center;">
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:20px;" data-es="Para tu visita" data-en="Tips for Your Visit">Para tu visita</h4>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">school</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Escuela Granja" data-en="Farm School">Escuela Granja</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Las visitas guiadas al antiguo espacio de la Escuela Granja deben agendarse previamente. Contacta al Liceo Agrícola del Tambo para coordinar tu visita." data-en="Guided tours of the old Farm School space must be scheduled in advance. Contact the El Tambo Agricultural High School to coordinate your visit.">Las visitas guiadas al antiguo espacio de la Escuela Granja deben agendarse previamente. Contacta al Liceo Agrícola del Tambo para coordinar tu visita.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">bakery_dining</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Panadería tradicional" data-en="Traditional bakery">Panadería tradicional</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="En la misma plaza encontrarás una panadería que conserva su arquitectura original y un antiguo horno de pan. Una experiencia que conecta con el pasado del sector." data-en="In the same square you will find a bakery that preserves its original architecture and an old bread oven. An experience that connects with the past of the area.">En la misma plaza encontrarás una panadería que conserva su arquitectura original y un antiguo horno de pan. Una experiencia que conecta con el pasado del sector.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">pedal_bike</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Acceso en bicicleta" data-en="Bicycle access">Acceso en bicicleta</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="El sector es ideal para recorrer en bicicleta por sus caminos internos con bellas vistas al valle. También puedes llegar en vehículo a los miradores cercanos." data-en="The area is ideal for cycling through its internal roads with beautiful valley views. You can also reach nearby viewpoints by vehicle.">El sector es ideal para recorrer en bicicleta por sus caminos internos con bellas vistas al valle. También puedes llegar en vehículo a los miradores cercanos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ACTIVIDADES Y LUGARES DE INTERÉS
+══════════════════════════════════════ -->
+<section style="background:#fff; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Explora la zona" data-en="Explore the area">Explora la zona</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Qué ver y hacer en El Tambo" data-en="What to See and Do in El Tambo">Qué ver y hacer en El Tambo</h2>
+      <p style="color:#5a5958;font-size:15px;max-width:500px;margin:0 auto;line-height:1.6;" data-es="Descubre la educación patrimonial, la gastronomía local y las rutas naturales de este sector cooperativo." data-en="Discover heritage education, local gastronomy and natural routes of this cooperative area.">
+        Descubre la educación patrimonial, la gastronomía local y las rutas naturales de este sector cooperativo.
+      </p>
+    </div>
+
+    <style>@media(min-width:768px){.act-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+    <div class="act-grid" style="display:grid;grid-template-columns:1fr;gap:20px;">
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">school</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Educación Patrimonial" data-en="Heritage Education">Educación Patrimonial</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Escuela Granja: El Aula entre Surcos" data-en="Farm School: The Classroom Among Furrows">Escuela Granja: El Aula entre Surcos</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Visita el antiguo espacio de aprendizaje a cielo abierto donde se enseñaba mecanización agrícola y cooperativismo. Las visitas guiadas deben agendarse previamente con el Liceo Agrícola del Tambo. Hoy perdura como un centro educativo que sigue formando jóvenes con vocación por el campo." data-en="Visit the old open-air learning space where agricultural mechanization and cooperativism were taught. Guided tours must be scheduled in advance with the El Tambo Agricultural High School. Today it endures as an educational center that continues to train young people with a vocation for the countryside.">
+          Visita el antiguo espacio de aprendizaje a cielo abierto donde se enseñaba <strong>mecanización agrícola</strong> y cooperativismo. Las visitas guiadas deben agendarse previamente con el <strong>Liceo Agrícola del Tambo</strong>. Hoy perdura como un centro educativo que sigue formando jóvenes con vocación por el campo.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#B48F32;font-size:24px;">bakery_dining</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Gastronomía Local" data-en="Local Gastronomy">Gastronomía Local</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Panadería Tradicional y Restaurantes" data-en="Traditional Bakery &#x26; Restaurants">Panadería Tradicional y Restaurantes</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="En la misma plaza encontrarás una panadería que conserva su arquitectura original y un antiguo horno de pan, una experiencia que conecta con el pasado del sector. Además, existen varios restaurantes locales cercanos donde disfrutar de la gastronomía típica del valle." data-en="In the same square you will find a bakery that preserves its original architecture and an old bread oven, an experience that connects with the past of the area. In addition, there are several nearby local restaurants where you can enjoy the typical gastronomy of the valley.">
+          En la misma plaza encontrarás una <strong>panadería</strong> que conserva su arquitectura original y un antiguo <strong>horno de pan</strong>, una experiencia que conecta con el pasado del sector. Además, existen varios restaurantes locales cercanos donde disfrutar de la gastronomía típica del valle.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#4a6741,#6a8a5a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">hiking</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Naturaleza y Aventura" data-en="Nature &#x26; Adventure">Naturaleza y Aventura</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Senderos, Miradores y Cicloturismo" data-en="Trails, Viewpoints &#x26; Cycling">Senderos, Miradores y Cicloturismo</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="El sector es ideal para trekking y cuenta con miradores cercanos accesibles en vehículo. También es un excelente lugar para recorrer en bicicleta por sus caminos internos con bellas vistas al valle, una experiencia que combina naturaleza y patrimonio cooperativo." data-en="The area is ideal for trekking and has nearby viewpoints accessible by vehicle. It is also an excellent place to cycle through its internal roads with beautiful valley views, an experience that combines nature and cooperative heritage.">
+          El sector es ideal para <strong>trekking</strong> y cuenta con <strong>miradores</strong> cercanos accesibles en vehículo. También es un excelente lugar para recorrer en <strong>bicicleta</strong> por sus caminos internos con bellas vistas al valle, una experiencia que combina naturaleza y patrimonio cooperativo.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CIERRA EL CIRCUITO: PUENTE LAS GARZAS
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#1c1b1b 0%,#2a2928 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <span style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;display:block;margin-bottom:8px;" data-es="Cierra tu circuito" data-en="Close your circuit">Cierra tu circuito</span>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#fff;margin:0;" data-es="Continúa el recorrido" data-en="Continue the tour">Continúa el recorrido</h2>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;align-items:center;gap:24px;">
+      <style>@media(min-width:640px){.puente-inner{flex-direction:row !important;}}</style>
+      <div class="puente-inner" style="display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;">
+            <span class="msi" style="color:#fff;font-size:32px;">water</span>
+          </div>
+          <span style="color:rgba(255,255,255,0.45);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;" data-es="Hito #05" data-en="Stop #05">Hito #05</span>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <style>@media(min-width:640px){.puente-text{text-align:left !important;}}</style>
+          <div class="puente-text" style="text-align:center;">
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Puente Las Garzas</h3>
+            <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7;margin-bottom:16px;" data-es="El Tambo es el punto de partida perfecto para comenzar o cerrar tu recorrido. Desde aquí, Puente Las Garzas te invita a completar el circuito: un sobreviviente que hoy protege un santuario natural donde la historia y la vida silvestre se encuentran." data-en="El Tambo is the perfect starting point to begin or close your tour. From here, Las Garzas Bridge invites you to complete the circuit: a survivor that today protects a natural sanctuary where history and wildlife meet.">
+              El Tambo es el punto de partida perfecto para comenzar o cerrar tu recorrido. Desde aquí, <span style="color:#B48F32;font-weight:600;">Puente Las Garzas</span> te invita a completar el circuito: un sobreviviente que hoy protege un santuario natural donde la historia y la vida silvestre se encuentran.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin-bottom:0;">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">headphones</span>
+                <span data-es="Audio disponible ES/EN" data-en="Audio available ES/EN">Audio disponible ES/EN</span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">directions_car</span>
+                <span data-es="~11 min en auto desde El Tambo" data-en="~11 min by car from El Tambo">~11 min en auto desde El Tambo</span>
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&#x26;query=-34.4450433,-71.0716923" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B48F32,#d4a84a);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:12px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity=&#x27;0.85&#x27;;this.style.transform=&#x27;translateY(-1px)&#x27;" onmouseout="this.style.opacity=&#x27;1&#x27;;this.style.transform=&#x27;translateY(0)&#x27;">
+                <span class="msi" style="font-size:18px;">map</span>
+                <span data-es="Cómo llegar a Puente Las Garzas" data-en="How to get to Las Garzas Bridge">Cómo llegar a Puente Las Garzas</span>
+                <span class="msi" style="font-size:18px;">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ESTADÍSTICAS
+══════════════════════════════════════ -->
+<section style="background:#f4f0ef; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Estadísticas" data-en="Statistics">Estadísticas</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#1c1b1b;margin-bottom:6px;" data-es="Exploradores de El Tambo" data-en="El Tambo Explorers">Exploradores de El Tambo</h2>
+      <p style="color:#5a5958;font-size:14px;max-width:420px;margin:0 auto;" data-es="Personas que han visitado este hito y escuchado su historia." data-en="People who have visited this site and listened to its story.">
+        Personas que han visitado este hito y escuchado su historia.
+      </p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="stats-toggle-btn" id="stats-toggle-tambo" onclick="toggleStatsTambo()">
+        <span class="msi" style="font-size:18px;">bar_chart</span>
+        <span id="stats-toggle-text-tambo" data-es="Ver estadísticas" data-en="View statistics">Ver estadísticas</span>
+        <span class="msi arrow-icon" style="font-size:18px;">expand_more</span>
+      </button>
+    </div>
+
+    <div class="stats-container" id="stats-container-tambo">
+      <style>@media(min-width:640px){.stat-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+      <div class="stat-grid" style="display:grid;grid-template-columns:1fr;gap:16px;">
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">groups</span>
+          <div class="stat-num" id="stat-tambo-visitas">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Visitas totales" data-en="Total Visits">Visitas totales</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">headphones</span>
+          <div class="stat-num" id="stat-tambo-audio-es">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Español" data-en="Plays in Spanish">Reproducciones en Español</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">public</span>
+          <div class="stat-num" id="stat-tambo-audio-en">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Inglés" data-en="Plays in English">Reproducciones en Inglés</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#5a5958;margin-top:16px;opacity:0.6;" data-es="Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio." data-en="Counters update each time someone visits the page or plays an audio.">
+        Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCRIPTS ── -->
+<script>
+// ── SINCRONIZACIÓN DE IDIOMA ──────────────────────────────────────────────
+var _lastLangTambo = null;
+
+function applyLangTambo(l) {
+  if (_lastLangTambo === l) return;
+  _lastLangTambo = l;
+  localStorage.setItem('audioTourLangTambo', l);
+  document.documentElement.lang = l;
+
+  document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+
+  var pEs = document.getElementById('player-tambo-es');
+  var pEn = document.getElementById('player-tambo-en');
+  if (pEs && pEn) {
+    pEs.style.display = (l === 'es') ? 'block' : 'none';
+    pEn.style.display = (l === 'en') ? 'block' : 'none';
+  }
+}
+
+applyLangTambo(localStorage.getItem('audioTourLangTambo') || 'es');
+
+setInterval(function() {
+  var stored = localStorage.getItem('audioTourLangTambo') || 'es';
+  if (stored !== _lastLangTambo) applyLangTambo(stored);
+}, 300);
+
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'audioTourLangTambo' && (e.data.lang === 'es' || e.data.lang === 'en')) {
+    applyLangTambo(e.data.lang);
+  }
+});
+
+window.setLangTambo = applyLangTambo;
+window.setAudioTourLanguageTambo = applyLangTambo;
+
+// ── ESTADÍSTICAS ──────────────────────────────────────────────────────────
+var STORAGE_KEY_TAMBO_VISITS   = 'tambo-visits';
+var STORAGE_KEY_TAMBO_PLAYS_ES = 'tambo-plays-es';
+var STORAGE_KEY_TAMBO_PLAYS_EN = 'tambo-plays-en';
+
+async function getCountTambo(key) {
+  try { if (window.storage) { var r = await window.storage.get(key, true); return r ? parseInt(r.value)||0 : 0; } } catch(e) {}
+  return parseInt(localStorage.getItem(key)) || 0;
+}
+async function setCountTambo(key, val) {
+  try { if (window.storage) { await window.storage.set(key, String(val), true); return; } } catch(e) {}
+  localStorage.setItem(key, String(val));
+}
+async function incrementTambo(key) { var v = (await getCountTambo(key)) + 1; await setCountTambo(key, v); return v; }
+async function refreshStatsTambo() {
+  document.getElementById('stat-tambo-visitas').textContent   = (await getCountTambo(STORAGE_KEY_TAMBO_VISITS)).toLocaleString();
+  document.getElementById('stat-tambo-audio-es').textContent = (await getCountTambo(STORAGE_KEY_TAMBO_PLAYS_ES)).toLocaleString();
+  document.getElementById('stat-tambo-audio-en').textContent = (await getCountTambo(STORAGE_KEY_TAMBO_PLAYS_EN)).toLocaleString();
+}
+(async function() { await incrementTambo(STORAGE_KEY_TAMBO_VISITS); await refreshStatsTambo(); })();
+
+function toggleStatsTambo() {
+  var container = document.getElementById('stats-container-tambo');
+  var btn = document.getElementById('stats-toggle-tambo');
+  var textEl = document.getElementById('stats-toggle-text-tambo');
+  var isOpen = container.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  var lang = localStorage.getItem('audioTourLangTambo') || 'es';
+  textEl.setAttribute('data-es', isOpen ? 'Ocultar estadísticas' : 'Ver estadísticas');
+  textEl.setAttribute('data-en', isOpen ? 'Hide statistics' : 'View statistics');
+  textEl.textContent = textEl.getAttribute('data-' + lang);
+}
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+function fmt(s) {
+  if (isNaN(s) || !isFinite(s)) return '--:--';
+  var m = Math.floor(s/60), ss = Math.floor(s%60);
+  return m + ':' + String(ss).padStart(2,'0');
+}
+var playedOnceTambo = { 'tambo-es': false, 'tambo-en': false };
+
+function togglePlay(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var icon  = document.getElementById('playicon-' + lang);
+  var other = lang === 'tambo-es' ? 'tambo-en' : 'tambo-es';
+  var otherAudio = document.getElementById('audio-' + other);
+  var otherIcon  = document.getElementById('playicon-' + other);
+  if (!audio.paused) {
+    audio.pause(); icon.textContent = 'play_arrow';
+  } else {
+    otherAudio.pause();
+    if (otherIcon) otherIcon.textContent = 'play_arrow';
+    audio.play().catch(function(e){ console.warn(e); });
+    icon.textContent = 'pause';
+    if (!playedOnceTambo[lang]) {
+      playedOnceTambo[lang] = true;
+      var key = lang === 'tambo-es' ? STORAGE_KEY_TAMBO_PLAYS_ES : STORAGE_KEY_TAMBO_PLAYS_EN;
+      incrementTambo(key).then(refreshStatsTambo);
+    }
+  }
+}
+function skip(lang, sec) {
+  var audio = document.getElementById('audio-' + lang);
+  audio.currentTime = Math.max(0, Math.min(audio.duration||0, audio.currentTime + sec));
+}
+function toggleRelato(lang) {
+  var box = document.getElementById('relato-' + lang);
+  var btn = document.getElementById('rbtn-' + lang);
+  var open = box.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  if (open) setTimeout(function(){ box.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 100);
+}
+['tambo-es','tambo-en'].forEach(function(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var prog  = document.getElementById('prog-' + lang);
+  var cur   = document.getElementById('cur-' + lang);
+  var dur   = document.getElementById('dur-' + lang);
+  if (!audio) return;
+  audio.addEventListener('loadedmetadata', function(){ dur.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function() {
+    cur.textContent = fmt(audio.currentTime);
+    if (audio.duration) {
+      var p = (audio.currentTime / audio.duration) * 100;
+      prog.value = p;
+      prog.style.setProperty('--prog', p + '%');
+    }
+  });
+  audio.addEventListener('ended', function(){ document.getElementById('playicon-' + lang).textContent = 'play_arrow'; });
+  prog.addEventListener('input', function(){ if (audio.duration) audio.currentTime = (prog.value/100)*audio.duration; });
+});
+</script>
+

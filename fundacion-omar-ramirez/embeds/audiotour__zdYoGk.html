@@ -1,0 +1,314 @@
+<!-- ============================================
+     SECCIÓN 3: HITOS DEL PATRIMONIO - 9 TARJETAS
+============================================= -->
+<section class="hl-section">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+
+
+<style>
+  .hl-section {
+    padding: 24px 12px;
+    background: #FFFFFF;
+  }
+  .hl-card {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e2e1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .hl-card:hover {
+    transform: translateY(-8px);
+  }
+  .hl-card-img-wrap {
+    height: 256px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hl-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .hl-card:hover img {
+    transform: scale(1.08);
+  }
+  .hl-card-num {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    background: #1c1b1b;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .hl-card-body {
+    padding: 24px;
+  }
+  .hl-card-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1c1b1b;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+  }
+  .hl-card-desc {
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    color: #4A4A4A;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .hl-section-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1c1b1b;
+    margin: 0 0 16px 0;
+  }
+  .hl-section-subtitle {
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    font-size: 18px;
+    color: #4A4A4A;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* MÓVIL: 2 columnas con imagen más compacta */
+  .hl-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .hl-card-img-wrap {
+    height: 120px;
+  }
+  .hl-card-body {
+    padding: 12px;
+  }
+  .hl-card-title {
+    font-size: 14px;
+    margin: 0 0 4px 0;
+  }
+  .hl-card-desc {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .hl-card-num {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    top: 8px;
+    left: 8px;
+  }
+
+  /* Centrar la última tarjeta en móvil */
+  .hl-card:last-child {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 6px);
+    margin: 0 auto;
+  }
+
+  /* DESKTOP: 3 columnas con tamaños originales */
+  @media (min-width: 768px) {
+    .hl-section {
+      padding: 40px 24px;
+    }
+    .hl-header {
+      margin-bottom: 48px;
+    }
+    .hl-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+    .hl-card-img-wrap {
+      height: 256px;
+    }
+    .hl-card-body {
+      padding: 24px;
+    }
+    .hl-card-title {
+      font-size: 24px;
+      margin: 0 0 10px 0;
+    }
+    .hl-card-desc {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .hl-card-num {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+      top: 16px;
+      left: 16px;
+    }
+    /* En desktop la última tarjeta NO necesita centrarse (3x3 perfecto) */
+    .hl-card:last-child {
+      grid-column: auto;
+      max-width: none;
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hl-card, .hl-card img { transition: none !important; }
+  }
+</style>
+
+<div class="max-w-full mx-auto px-3 md:px-6">
+
+  <div class="hl-header">
+    <h2 class="hl-section-title" data-es="Hitos del Patrimonio" data-en="Heritage Landmarks">
+      Hitos del Patrimonio
+    </h2>
+    <p class="hl-section-subtitle" data-es="Explora los 9 puntos fundamentales de nuestra identidad sanvicentana." data-en="Explore the 9 fundamental points of our San Vicente identity.">
+      Explora los 9 puntos fundamentales de nuestra identidad sanvicentana.
+    </p>
+  </div>
+
+  <div class="hl-grid">
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/la_vinilla-sEAEeQ8Huiy8ir5H.jpeg" alt="La Vinilla, sector rural patrimonial de San Vicente de Tagua Tagua" loading="lazy">
+        <div class="hl-card-num">1</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="La Vinilla" data-en="La Vinilla">La Vinilla</h3>
+        <p class="hl-card-desc" data-es="Fósiles marinos, viñedos coloniales y la tierra que forjó un héroe" data-en="Marine fossils, colonial vineyards, and the land that forged a hero">Fósiles marinos, viñedos coloniales y la tierra que forjó un héroe</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/zua--iga-BQk7huJyrEb6p2O3.jpeg" alt="Zúñiga, localidad tradicional de San Vicente de Tagua Tagua" loading="lazy">
+        <div class="hl-card-num">2</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="Zúñiga" data-en="Zúñiga">Zúñiga</h3>
+        <p class="hl-card-desc" data-es="Pueblo Zona Típica con 260 años de fachadas coloniales en adobe" data-en="Typical Zone town with 260 years of colonial adobe facades">Pueblo Zona Típica con 260 años de fachadas coloniales en adobe</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/parroquia-santo-toribio-butSWMhQnHrhccWY.jpeg" alt="Parroquia Santo Toribio de Pencahue, templo histórico rural" loading="lazy">
+        <div class="hl-card-num">3</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="Parroquia Santo Toribio de Pencahue" data-en="Santo Toribio Parish of Pencahue">Parroquia Santo Toribio de Pencahue</h3>
+        <p class="hl-card-desc" data-es="Desde 1745, centro espiritual y refugio en tiempos difíciles" data-en="Since 1745, spiritual center and refuge in difficult times">Desde 1745, centro espiritual y refugio en tiempos difíciles</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/img/caballo-de-agua.jpg" alt="El Caballo de Agua, sitio patrimonial con sistema de riego tradicional" loading="lazy">
+        <div class="hl-card-num">4</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="El Caballo de Agua" data-en="El Caballo de Agua">El Caballo de Agua</h3>
+        <p class="hl-card-desc" data-es="Último vestigio de la estación ferroviaria que conectó al valle" data-en="Last remnant of the railway station that connected the valley">Último vestigio de la estación ferroviaria que conectó al valle</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/img/puente-las-garzas.jpg" alt="Puente Las Garzas, estructura patrimonial sobre el río" loading="lazy">
+        <div class="hl-card-num">5</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="Puente Las Garzas" data-en="Puente Las Garzas">Puente Las Garzas</h3>
+        <p class="hl-card-desc" data-es="Puente centenario de barandas bajas, hoy refugio de garzas" data-en="Centennial bridge with low railings, now a heron refuge">Puente centenario de barandas bajas, hoy refugio de garzas</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/melt-wz8lJykpHQcNVhHO.jpg" alt="Museo La Laguna Tagua Tagua, patrimonio arqueológico prehispánico" loading="lazy">
+        <div class="hl-card-num">6</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="Museo La Laguna Tagua Tagua" data-en="La Laguna Tagua Tagua Museum">Museo La Laguna Tagua Tagua</h3>
+        <p class="hl-card-desc" data-es="Museo comunitario que guarda la memoria de la antigua laguna Tagua Tagua" data-en="Community museum that preserves the memory of the ancient Tagua Tagua lake">Museo comunitario que guarda la memoria de la antigua laguna Tagua Tagua</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/cerro_la_muralla-BAIUdpYIT7P2iplD.jpeg" alt="Cerro La Muralla, sitio arqueológico con estructuras de piedra prehispánicas" loading="lazy">
+        <div class="hl-card-num">7</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="Cerro La Muralla" data-en="Cerro La Muralla">Cerro La Muralla</h3>
+        <p class="hl-card-desc" data-es="Pucará inca que marcó la última frontera del imperio" data-en="Inca pucará that marked the last frontier of the empire">Pucará inca que marcó la última frontera del imperio</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/cementerio_cuchipuy-n6yIHBLPqH4V8rge.jpeg" alt="Cementerio arqueológico Cuchipuy, sitio prehispánico" loading="lazy">
+        <div class="hl-card-num">8</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="Sitio Arqueológico Cuchipuy" data-en="Cuchipuy Archaeological Site">Sitio Arqueológico Cuchipuy</h3>
+        <p class="hl-card-desc" data-es="El lugar del retorno, donde descansan los primeros pobladores" data-en="The place of return, where the first settlers rest">El lugar del retorno, donde descansan los primeros pobladores</p>
+      </div>
+    </article>
+
+    <article class="hl-card">
+      <div class="hl-card-img-wrap">
+        <img src="https://assets.zyrosite.com/WLIgvRNpAhVB37WS/el-tambo-2zRCHwoKHcrBW6tu.jpeg" alt="El Tambo, sitio histórico colonial con tradición de rutas comerciales" loading="lazy">
+        <div class="hl-card-num">9</div>
+      </div>
+      <div class="hl-card-body">
+        <h3 class="hl-card-title" data-es="El Tambo" data-en="El Tambo">El Tambo</h3>
+        <p class="hl-card-desc" data-es="Donde la tierra dejó de ser propiedad y se volvió comunidad" data-en="Where the land ceased to be property and became community">Donde la tierra dejó de ser propiedad y se volvió comunidad</p>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  function aplicarIdioma(lang) {
+    document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+      var texto = lang === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-en');
+      if (texto) el.textContent = texto;
+    });
+  }
+
+  var langActual = localStorage.getItem('audioTourLang') || 'es';
+  aplicarIdioma(langActual);
+
+  setInterval(function() {
+    var langGuardado = localStorage.getItem('audioTourLang') || 'es';
+    if (langGuardado !== langActual) {
+      langActual = langGuardado;
+      aplicarIdioma(langActual);
+    }
+  }, 500);
+})();
+</script>
+
+</section>

@@ -1,0 +1,455 @@
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/css/audiotour.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&#x26;display=swap&#x26;icon_names=account_balance,arrow_downward,arrow_upward,battery_charging_full,bolt,checklist,checklist_rtl,directions_car,expand_more,explore,headphones,hiking,language,location_on,map,my_location,navigation,play_circle,psychiatry,radio_button_checked,route,schedule,universal_local,water_drop" rel="stylesheet">
+
+
+
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+
+  .zone-tab-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #f1edec; border-radius: 14px; padding: 5px; gap: 4px; border: 1px solid #e5e2e1;
+  }
+  .zone-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px;
+    border-radius: 10px; border: none; background: transparent; cursor: pointer;
+    transition: all 0.22s ease; font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    font-size: 12px; font-weight: 600; color: #4A4A4A; letter-spacing: 0.02em; min-width: 0;
+  }
+  .zone-tab .zone-icon { font-size: 20px; transition: color 0.22s ease; color: #888; }
+  .zone-tab:hover { background: #fff; color: #1c1b1b; }
+  .zone-tab:hover .zone-icon { color: #B48F32; }
+  .zone-tab.active { background: #fff; color: #1c1b1b; box-shadow: 0 1px 4px rgba(0,0,0,0.10); }
+  .zone-tab.active .zone-icon { color: #B48F32; font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 48; }
+  .zone-tab .zone-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+  .active-chip {
+    display: inline-flex; align-items: center; gap: 5px; background: #FDF0D0; color: #765900;
+    border: 1px solid #ebc15f; border-radius: 999px; padding: 4px 12px 4px 10px;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 13px; font-weight: 600;
+  }
+  #active-filter-chips:empty { display: none; }
+
+  .route-card {
+    transition: all 0.2s ease; cursor: pointer; border: 1.5px solid #e5e2e1;
+    border-radius: 12px; padding: 12px; text-align: left; background: #fff; width: 100%; min-width: 0;
+  }
+  .route-card:hover { border-color: #B48F32; background: #FDF8EE; }
+  .route-card.active { border-color: #B48F32; background: #FDF8EE; }
+  .route-card-header { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+  .route-card .rc-icon { font-size: 18px; color: #B48F32; flex-shrink: 0; line-height: 1; }
+  .route-card .rc-title {
+    font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 700; font-size: 13px;
+    color: #1c1b1b; line-height: 1.3; word-break: break-word;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .route-card .rc-meta { font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 11px; color: #4A4A4A; line-height: 1.4; }
+
+  .point-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+    cursor: pointer; transition: background 0.15s; font-family: 'Atkinson Hyperlegible Next', sans-serif;
+    font-size: 15px; color: #1c1b1b; min-width: 0;
+  }
+  .point-row:hover { background: #F9F8E8; }
+  input[type="checkbox"].point-cb { width: 20px; height: 20px; border-radius: 5px; accent-color: #B48F32; cursor: pointer; flex-shrink: 0; }
+
+  .points-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .points-header-top { display: flex; align-items: center; gap: 8px; }
+  .points-header-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .select-all-btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid #e5e2e1; background: #fff; cursor: pointer; transition: all 0.2s ease;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 13px; font-weight: 600;
+    color: #4A4A4A; white-space: nowrap;
+  }
+  .select-all-btn:hover { border-color: #B48F32; color: #B48F32; background: #FDF8EE; }
+  .select-all-btn .material-symbols-outlined { font-size: 15px; }
+
+  .section-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .section-label h4 { font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 16px; font-weight: 700; color: #1c1b1b; margin: 0; line-height: 1.2; }
+
+  /* ── BOTÓN NAVEGACIÓN ── */
+  #view-route-btn {
+    width: 100%; height: 56px; background: #000; color: #fff; border: none;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 0 20px; cursor: pointer; transition: background 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); position: relative;
+  }
+  #view-route-btn:hover { background: #121212; }
+  #view-route-btn:disabled { background: #555; cursor: not-allowed; }
+
+  /* Texto de estado del botón */
+  #nav-btn-text { font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
+
+  /* Toast de aviso */
+  #geo-toast {
+    display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #1c1b1b; color: #fff; padding: 12px 20px; border-radius: 12px;
+    font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 14px; font-weight: 600;
+    z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,0.3); max-width: 90vw; text-align: center;
+    animation: fadeInUp 0.3s ease;
+  }
+  #geo-toast.show { display: block; }
+  @keyframes fadeInUp { from { opacity:0; transform: translateX(-50%) translateY(12px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+
+  @media (min-width: 480px) {
+    .points-header { flex-direction: row; align-items: center; justify-content: space-between; }
+    .points-header-actions { justify-content: flex-end; }
+    .section-label h4 { font-size: 18px; }
+    .route-card .rc-title { font-size: 14px; }
+    .route-card .rc-meta { font-size: 12px; }
+  }
+  @media (min-width: 768px) {
+    .section-label h4 { font-size: 20px; }
+    .route-card { padding: 14px 16px; }
+    .route-card .rc-title { font-size: 15px; }
+    .route-card .rc-meta { font-size: 13px; }
+    .point-row { font-size: 17px; }
+  }
+</style>
+
+
+
+<!-- Toast de geolocalización -->
+<div id="geo-toast"></div>
+
+<main>
+<section class="py-6 md:py-10 bg-background" id="recorrido">
+<div class="max-w-full mx-auto px-3 md:px-6">
+
+  <div class="text-center mb-4 md:mb-6">
+    <h2 class="font-headline-lg text-2xl md:text-headline-lg mb-3 text-primary font-bold" data-es="Planifica tu recorrido" data-en="Plan your tour">Planifica tu recorrido</h2>
+    <p class="font-body-md text-sm md:text-body-md text-text-muted max-w-2xl mx-auto" data-es="Personaliza tu experiencia según tus intereses y tiempo disponible." data-en="Customize your experience according to your interests and available time.">
+      Personaliza tu experiencia según tus intereses y tiempo disponible.
+    </p>
+  </div>
+
+  <div class="bg-paper-white p-4 md:p-8 rounded-2xl md:rounded-3xl border border-surface-variant shadow-lg space-y-5 md:space-y-6 max-w-6xl mx-auto">
+
+    <!-- 1. ZONA -->
+    <div>
+      <div class="section-label">
+        <span class="material-symbols-outlined text-[#B48F32]" style="font-size:20px">location_on</span>
+        <h4 data-es="Zona del recorrido" data-en="Tour zone">Zona del recorrido</h4>
+      </div>
+      <div class="zone-tab-bar" id="zone-tabs" role="tablist">
+        <button class="zone-tab active" data-zone="all" role="tab" aria-selected="true">
+          <span class="material-symbols-outlined zone-icon">map</span>
+          <span class="zone-label" data-es="Todas" data-en="All">Todas</span>
+        </button>
+        <button class="zone-tab" data-zone="norte" role="tab" aria-selected="false">
+          <span class="material-symbols-outlined zone-icon">arrow_upward</span>
+          <span class="zone-label" data-es="Norte" data-en="North">Norte</span>
+        </button>
+        <button class="zone-tab" data-zone="centro" role="tab" aria-selected="false">
+          <span class="material-symbols-outlined zone-icon">radio_button_checked</span>
+          <span class="zone-label" data-es="Centro" data-en="Center">Centro</span>
+        </button>
+        <button class="zone-tab" data-zone="sur" role="tab" aria-selected="false">
+          <span class="material-symbols-outlined zone-icon">arrow_downward</span>
+          <span class="zone-label" data-es="Sur" data-en="South">Sur</span>
+        </button>
+      </div>
+      <p class="mt-2 text-xs md:text-sm text-text-muted leading-relaxed" id="zone-desc" data-all-es="Mostrando los 9 puntos del recorrido completo." data-all-en="Showing all 9 stops of the complete tour." data-norte-es="3 paradas · La Vinilla, Zúñiga, Parroquia de Pencahue" data-norte-en="3 stops · La Vinilla, Zúñiga, Parroquia de Pencahue" data-centro-es="2 paradas · El Caballo de Agua, Puente Las Garzas" data-centro-en="2 stops · El Caballo de Agua, Puente Las Garzas" data-sur-es="4 paradas · Museo Laguna, Cerro La Muralla, Cuchipuy, El Tambo" data-sur-en="4 stops · Laguna Museum, Cerro La Muralla, Cuchipuy, El Tambo">
+        Mostrando los 9 puntos del recorrido completo.
+      </p>
+    </div>
+
+    <div id="active-filter-chips" class="flex flex-wrap gap-2"></div>
+
+    <!-- 2. PUNTOS -->
+    <div>
+      <div class="points-header">
+        <div class="points-header-top">
+          <span class="material-symbols-outlined text-[#B48F32]" style="font-size:20px">checklist</span>
+          <h4 style="font-family:&#x27;Atkinson Hyperlegible Next&#x27;,sans-serif;font-weight:700;color:#1c1b1b;margin:0;font-size:16px" data-es="Puntos del tour" data-en="Tour stops">Puntos del tour</h4>
+        </div>
+        <div class="points-header-actions">
+          <button class="select-all-btn" id="select-all-btn">
+            <span class="material-symbols-outlined">checklist</span>
+            <span id="select-all-text" data-es="Seleccionar todos" data-en="Select all">Seleccionar todos</span>
+          </button>
+          <span class="text-xs md:text-sm text-[#B48F32] font-semibold whitespace-nowrap" id="selected-count">0 seleccionados</span>
+        </div>
+      </div>
+      <div id="points-list" class="space-y-0.5 max-h-72 overflow-y-auto pr-1 rounded-xl bg-[#faf9f8] border border-surface-variant p-2"></div>
+    </div>
+
+    <!-- 3. RUTAS -->
+    <div>
+      <div class="section-label">
+        <span class="material-symbols-outlined text-[#B48F32]" style="font-size:20px">route</span>
+        <h4 data-es="Rutas recomendadas" data-en="Recommended routes">Rutas recomendadas</h4>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3" id="preset-routes">
+        <button class="route-card" data-route="norte">
+          <div class="route-card-header"><span class="material-symbols-outlined rc-icon">arrow_upward</span><div class="rc-title" data-es="Ruta Norte" data-en="North Route">Ruta Norte</div></div>
+          <div class="rc-meta" data-es="3 paradas · 45 min" data-en="3 stops · 45 min">3 paradas · 45 min</div>
+        </button>
+        <button class="route-card" data-route="centro">
+          <div class="route-card-header"><span class="material-symbols-outlined rc-icon">radio_button_checked</span><div class="rc-title" data-es="Ruta Centro" data-en="Center Route">Ruta Centro</div></div>
+          <div class="rc-meta" data-es="2 paradas · 30 min" data-en="2 stops · 30 min">2 paradas · 30 min</div>
+        </button>
+        <button class="route-card" data-route="arqueologia">
+          <div class="route-card-header"><span class="material-symbols-outlined rc-icon">psychiatry</span><div class="rc-title" data-es="Ruta Milenaria" data-en="Millennial Route">Ruta Milenaria</div></div>
+          <div class="rc-meta" data-es="3 paradas · 1 hr" data-en="3 stops · 1 hr">3 paradas · 1 hr</div>
+        </button>
+        <button class="route-card" data-route="sur">
+          <div class="route-card-header"><span class="material-symbols-outlined rc-icon">arrow_downward</span><div class="rc-title" data-es="Ruta Sur" data-en="South Route">Ruta Sur</div></div>
+          <div class="rc-meta" data-es="4 paradas · 1.5 hrs" data-en="4 stops · 1.5 hrs">4 paradas · 1.5 hrs</div>
+        </button>
+        <button class="route-card" data-route="express">
+          <div class="route-card-header"><span class="material-symbols-outlined rc-icon">bolt</span><div class="rc-title" data-es="Ruta Express" data-en="Express Route">Ruta Express</div></div>
+          <div class="rc-meta" data-es="3 paradas · 40 min" data-en="3 stops · 40 min">3 paradas · 40 min</div>
+        </button>
+        <button class="route-card" data-route="complete">
+          <div class="route-card-header"><span class="material-symbols-outlined rc-icon">explore</span><div class="rc-title" data-es="Gran Tour" data-en="Grand Tour">Gran Tour</div></div>
+          <div class="rc-meta" data-es="9 paradas · 3.5 hrs" data-en="9 stops · 3.5 hrs">9 paradas · 3.5 hrs</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Botón iniciar navegación -->
+    <button id="view-route-btn">
+      <span class="material-symbols-outlined" id="nav-btn-icon" style="font-size:20px;line-height:1;flex-shrink:0;display:flex;align-items:center;">navigation</span>
+      <span id="nav-btn-text" data-es="Iniciar navegación con Google Maps" data-en="Start navigation with Google Maps">Iniciar navegación con Google Maps</span>
+    </button>
+
+  </div>
+</div>
+</section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // ─── PUNTOS DEL TOUR (coordenadas exactas del KML) ──────────────────────────
+  var tourPoints = [
+    { id:1, es:'La Vinilla',                 en:'La Vinilla',                    zone:'norte',  lat:-34.3871714, lng:-71.0544047 },
+    { id:2, es:'Zúñiga',                      en:'Zúñiga',                         zone:'norte',  lat:-34.3556973, lng:-71.0985951 },
+    { id:3, es:'Parroquia de Pencahue',       en:'Parroquia de Pencahue',          zone:'norte',  lat:-34.4325458, lng:-71.1216292 },
+    { id:4, es:'El Caballo de Agua',          en:'El Caballo de Agua',             zone:'centro', lat:-34.4374221, lng:-71.0761599 },
+    { id:5, es:'Puente Las Garzas',           en:'Puente Las Garzas',              zone:'centro', lat:-34.4450433, lng:-71.0716923 },
+    { id:6, es:'Museo La Laguna Tagua Tagua', en:'La Laguna Tagua Tagua Museum',   zone:'sur',    lat:-34.4682026, lng:-71.1639861 },
+    { id:7, es:'Cerro La Muralla',            en:'Cerro La Muralla',               zone:'sur',    lat:-34.4899976, lng:-71.1446134 },
+    { id:8, es:'Sitio Arqueológico Cuchipuy', en:'Cuchipuy Archaeological Site',   zone:'sur',    lat:-34.4857545, lng:-71.1190952 },
+    { id:9, es:'El Tambo',                    en:'El Tambo',                       zone:'sur',    lat:-34.4772118, lng:-70.9802521 }
+  ];
+
+  var presetRoutes = {
+    norte:[1,2,3], centro:[4,5], sur:[6,7,8,9],
+    arqueologia:[6,7,8], express:[1,2,6], complete:[1,2,3,4,5,6,7,8,9]
+  };
+
+  var currentLang = localStorage.getItem('audioTourLang') || 'es';
+  var currentZone = 'all';
+  var selectedIds = [];
+
+  // ─── TOAST ──────────────────────────────────────────────────────────────────
+  function showToast(msg, duration) {
+    var t = document.getElementById('geo-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, duration || 3500);
+  }
+
+  // ─── CONSTRUIR URL DE GOOGLE MAPS ───────────────────────────────────────────
+  // Si tenemos ubicación del usuario la ponemos como primer segmento (origen).
+  // El resto son las coordenadas exactas del KML — sin nombres de texto.
+  function buildMapsUrl(ids, userLat, userLng) {
+    var waypoints = ids.map(function(id) {
+      var p = tourPoints.find(function(x) { return x.id === id; });
+      return p ? (p.lat + ',' + p.lng) : null;
+    }).filter(Boolean);
+
+    var origin = (userLat != null && userLng != null)
+      ? (userLat + ',' + userLng)   // coordenadas reales del usuario
+      : 'My+Location';               // fallback nativo de Google Maps
+
+    return 'https://www.google.com/maps/dir/' + origin + '/' + waypoints.join('/');
+  }
+
+  // ─── BOTÓN NAVEGACIÓN — con geolocalización ──────────────────────────────────
+  document.getElementById('view-route-btn').addEventListener('click', function () {
+    var btn      = this;
+    var icon     = document.getElementById('nav-btn-icon');
+    var textEl   = document.getElementById('nav-btn-text');
+    var routeIds = selectedIds.length > 0 ? selectedIds : [1,2,3,4,5,6,7,8,9];
+
+    // Si el navegador no soporta geolocalización, abrimos igual con My+Location
+    if (!navigator.geolocation) {
+      window.open(buildMapsUrl(routeIds, null, null), '_blank');
+      return;
+    }
+
+    // Estado: cargando
+    btn.disabled = true;
+    icon.textContent = 'my_location';
+    textEl.textContent = currentLang === 'es' ? 'Obteniendo tu ubicación…' : 'Getting your location…';
+
+    navigator.geolocation.getCurrentPosition(
+      // ✅ Éxito: tenemos las coordenadas exactas del usuario
+      function (pos) {
+        btn.disabled = false;
+        icon.textContent = 'navigation';
+        textEl.textContent = currentLang === 'es'
+          ? 'Iniciar navegación con Google Maps'
+          : 'Start navigation with Google Maps';
+
+        var url = buildMapsUrl(routeIds, pos.coords.latitude, pos.coords.longitude);
+        window.open(url, '_blank');
+      },
+      // ⚠️ Error o permiso denegado: abrimos igual con My+Location de Google
+      function (err) {
+        btn.disabled = false;
+        icon.textContent = 'navigation';
+        textEl.textContent = currentLang === 'es'
+          ? 'Iniciar navegación con Google Maps'
+          : 'Start navigation with Google Maps';
+
+        var msg = currentLang === 'es'
+          ? '📍 No se pudo obtener tu ubicación. Google Maps usará tu posición automáticamente.'
+          : '📍 Could not get your location. Google Maps will detect it automatically.';
+        showToast(msg);
+
+        // Abrimos igual — Google Maps pedirá la ubicación por su cuenta
+        window.open(buildMapsUrl(routeIds, null, null), '_blank');
+      },
+      // Opciones: timeout razonable, alta precisión
+      { timeout: 8000, maximumAge: 60000, enableHighAccuracy: true }
+    );
+  });
+
+  // ─── CHIPS ──────────────────────────────────────────────────────────────────
+  function renderActiveChips() {
+    var bar = document.getElementById('active-filter-chips');
+    var chips = [];
+    if (currentZone !== 'all') {
+      var zoneLabels = { norte:{es:'Zona Norte',en:'North Zone'}, centro:{es:'Zona Centro',en:'Center Zone'}, sur:{es:'Zona Sur',en:'South Zone'} };
+      var lbl = zoneLabels[currentZone] ? zoneLabels[currentZone][currentLang] : currentZone;
+      chips.push('<span class="active-chip"><span class="material-symbols-outlined" style="font-size:14px">location_on</span>' + lbl + '</span>');
+    }
+    bar.innerHTML = chips.join('');
+  }
+
+  function updateZoneDesc() {
+    var el = document.getElementById('zone-desc');
+    var txt = el.getAttribute('data-' + currentZone + '-' + currentLang);
+    if (txt) el.textContent = txt;
+  }
+
+  function renderPointsList() {
+    var list = document.getElementById('points-list');
+    var filtered = tourPoints.filter(function(p) { return currentZone === 'all' || p.zone === currentZone; });
+    if (filtered.length === 0) {
+      list.innerHTML = '<p class="text-center text-text-muted py-4 text-sm">No hay paradas con estos filtros.</p>';
+      return;
+    }
+    list.innerHTML = filtered.map(function(p) {
+      var label = currentLang === 'es' ? p.es : p.en;
+      var checked = selectedIds.indexOf(p.id) !== -1 ? 'checked' : '';
+      return '<label class="point-row">'
+        + '<input type="checkbox" class="point-cb" data-id="' + p.id + '" ' + checked + '>'
+        + '<span class="material-symbols-outlined" style="font-size:16px;color:#B48F32;flex-shrink:0">account_balance</span>'
+        + '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+        + '<strong style="color:#B48F32;margin-right:4px;font-size:13px">' + p.id + '</strong>'
+        + label + '</span></label>';
+    }).join('');
+    list.querySelectorAll('.point-cb').forEach(function(cb) {
+      cb.addEventListener('change', function() {
+        var id = parseInt(this.dataset.id);
+        if (this.checked) { if (selectedIds.indexOf(id) === -1) selectedIds.push(id); }
+        else { selectedIds = selectedIds.filter(function(x) { return x !== id; }); }
+        updateSelectAllButton();
+      });
+    });
+    updateSelectAllButton();
+  }
+
+  function updateSelectAllButton() {
+    var btn = document.getElementById('select-all-btn');
+    var textEl = document.getElementById('select-all-text');
+    var filtered = tourPoints.filter(function(p) { return currentZone === 'all' || p.zone === currentZone; });
+    var allSelected = filtered.length > 0 && filtered.every(function(p) { return selectedIds.indexOf(p.id) !== -1; });
+    if (allSelected) {
+      textEl.setAttribute('data-es','Deseleccionar todos'); textEl.setAttribute('data-en','Deselect all');
+      btn.querySelector('.material-symbols-outlined').textContent = 'checklist_rtl';
+    } else {
+      textEl.setAttribute('data-es','Seleccionar todos'); textEl.setAttribute('data-en','Select all');
+      btn.querySelector('.material-symbols-outlined').textContent = 'checklist';
+    }
+    textEl.textContent = currentLang === 'es' ? textEl.getAttribute('data-es') : textEl.getAttribute('data-en');
+    var countEl = document.getElementById('selected-count');
+    countEl.textContent = selectedIds.length
+      ? selectedIds.length + (currentLang === 'es' ? ' seleccionados' : ' selected')
+      : (currentLang === 'es' ? '0 seleccionados' : '0 selected');
+  }
+
+  function applyFilters() { renderActiveChips(); updateZoneDesc(); renderPointsList(); updateSelectAllButton(); }
+
+  // ─── ZONA TABS ──────────────────────────────────────────────────────────────
+  document.getElementById('zone-tabs').querySelectorAll('.zone-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      currentZone = this.dataset.zone;
+      document.querySelectorAll('.zone-tab').forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      this.classList.add('active'); this.setAttribute('aria-selected','true');
+      applyFilters();
+    });
+  });
+
+  // ─── RUTAS PRESET ───────────────────────────────────────────────────────────
+  document.getElementById('preset-routes').querySelectorAll('.route-card').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      selectedIds = (presetRoutes[this.dataset.route] || []).slice();
+      document.querySelectorAll('.route-card').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      currentZone = 'all';
+      document.querySelectorAll('.zone-tab').forEach(function(b) {
+        b.classList.remove('active'); b.setAttribute('aria-selected', b.dataset.zone === 'all' ? 'true' : 'false');
+        if (b.dataset.zone === 'all') b.classList.add('active');
+      });
+      applyFilters();
+    });
+  });
+
+  // ─── SELECCIONAR TODOS ───────────────────────────────────────────────────────
+  document.getElementById('select-all-btn').addEventListener('click', function() {
+    var filtered = tourPoints.filter(function(p) { return currentZone === 'all' || p.zone === currentZone; });
+    var allSelected = filtered.length > 0 && filtered.every(function(p) { return selectedIds.indexOf(p.id) !== -1; });
+    if (allSelected) { filtered.forEach(function(p) { selectedIds = selectedIds.filter(function(id) { return id !== p.id; }); }); }
+    else { filtered.forEach(function(p) { if (selectedIds.indexOf(p.id) === -1) selectedIds.push(p.id); }); }
+    renderPointsList(); updateSelectAllButton();
+  });
+
+  // ─── IDIOMA ─────────────────────────────────────────────────────────────────
+  function aplicarIdioma(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+      var txt = lang === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-en');
+      if (txt) el.textContent = txt;
+    });
+    renderPointsList(); updateZoneDesc(); renderActiveChips(); updateSelectAllButton();
+  }
+
+  var lastLang = currentLang;
+  setInterval(function() {
+    var stored = localStorage.getItem('audioTourLang') || 'es';
+    if (stored !== lastLang) { lastLang = stored; aplicarIdioma(stored); }
+  }, 500);
+
+  aplicarIdioma(currentLang);
+  applyFilters();
+})();
+</script>
+
+

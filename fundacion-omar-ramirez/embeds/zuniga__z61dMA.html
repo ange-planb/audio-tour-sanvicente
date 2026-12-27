@@ -1,0 +1,624 @@
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zúñiga – Sección Audio + Historia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/css/hito-contenido.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,1,0&#x26;display=swap&#x26;icon_names=account_balance,agriculture,arrow_forward,auto_stories,bakery_dining,bar_chart,celebration,church,coffee,cookie,directions_car,do_not_touch,eco,expand_more,explore,forward_10,groups,headphones,hide_source,hiking,hotel,info,kayaking,landscape,location_city,map,menu_book,museum,nights_stay,park,pause,pedal_bike,person,photo_camera,play_arrow,pool,public,replay_10,restaurant,safety_divider,school,shield,skull,store,terrain,train,volume_off,water,water_drop" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #fdf8f8;
+    color: #1c1b1b;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+
+  section {
+    width: 100%;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .inner {
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .inner-wide {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .msi {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal; font-style: normal;
+    font-size: 24px; line-height: 1;
+    display: inline-block; vertical-align: middle;
+    text-transform: none; letter-spacing: normal;
+    white-space: nowrap; direction: ltr;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .eyebrow .line { display: block; width: 40px; height: 2px; background: #B48F32; }
+  .eyebrow .lbl {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #B48F32;
+  }
+
+  .progress-bar {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 5px; border-radius: 99px;
+    background: linear-gradient(to right, #B48F32 var(--prog, 0%), #e0dbd9 var(--prog, 0%));
+    outline: none; cursor: pointer; display: block; margin-bottom: 10px;
+  }
+  .progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px; background: #B48F32; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(180,143,50,0.45); transition: transform 0.2s;
+  }
+  .progress-bar::-webkit-slider-thumb:hover { transform: scale(1.25); }
+  .progress-bar::-moz-range-thumb {
+    width: 18px; height: 18px; background: #B48F32;
+    border-radius: 50%; border: none; cursor: pointer;
+  }
+
+  .play-btn {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: #1c1b1b; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+  }
+  .play-btn:hover {
+    background: linear-gradient(135deg, #B48F32, #d4a84a);
+    transform: scale(1.08); box-shadow: 0 8px 24px rgba(180,143,50,0.45);
+  }
+  .play-btn:active { transform: scale(0.95); }
+
+  .ctrl-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #fff; border: 1.5px solid rgba(180,143,50,0.25);
+    color: #5a5958; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .ctrl-btn:hover { background: #B48F32; color: #fff; border-color: #B48F32; transform: scale(1.08); }
+
+  .relato-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 13px 18px;
+    border: 1.5px solid #B48F32; border-radius: 10px;
+    background: transparent; color: #B48F32;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.03em;
+    cursor: pointer; transition: all 0.25s ease; text-align: left;
+  }
+  .relato-btn:hover { background: #B48F32; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(180,143,50,0.3); }
+  .relato-btn .arrow { margin-left: auto; transition: transform 0.3s; }
+  .relato-btn.open .arrow { transform: rotate(180deg); }
+  .relato-box {
+    display: none; margin-top: 14px; padding: 22px 24px;
+    background: #fff; border-radius: 12px;
+    border-left: 4px solid #B48F32;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeDown 0.35s ease;
+  }
+  .relato-box.open { display: block; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .relato-box p { font-size: 15px; line-height: 1.85; color: #2c2c2c; margin-bottom: 14px; }
+  .relato-box p:last-child { margin-bottom: 0; }
+  .relato-box strong { color: #1c1b1b; font-weight: 700; }
+
+  .activity-card {
+    background: #fff; border-radius: 14px; padding: 22px;
+    border: 1.5px solid rgba(180,143,50,0.15);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(180,143,50,0.15); }
+
+  .stat-card {
+    background: #fff; border-radius: 14px; padding: 20px;
+    border: 1.5px solid rgba(180,143,50,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: "Source Serif 4", serif;
+    font-size: 36px; font-weight: 700; color: #B48F32; line-height: 1;
+  }
+  .stats-toggle-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; background: transparent;
+    border: 2px solid #B48F32; border-radius: 10px;
+    color: #B48F32; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.3s ease;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+  .stats-toggle-btn:hover { background: #B48F32; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(180,143,50,0.3); }
+  .stats-toggle-btn .arrow-icon { transition: transform 0.3s ease; }
+  .stats-toggle-btn.open .arrow-icon { transform: rotate(180deg); }
+  .stats-container {
+    max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+    margin-top: 0;
+  }
+  .stats-container.open { max-height: 600px; opacity: 1; margin-top: 24px; }
+</style>
+
+
+
+<!-- ══════════════════════════════════════
+     AUDIO PLAYERS
+══════════════════════════════════════ -->
+<section id="audiozuniga" style="background:#fdf8f8; padding-top:40px; padding-bottom:32px;">
+  <div class="inner">
+
+    <div style="text-align:center; margin-bottom:40px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Audio Tour" data-en="Audio Tour">Audio Tour</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif; font-size:clamp(26px,4vw,36px); font-weight:700; color:#1c1b1b; margin-bottom:12px;" data-es="Descubre Zúñiga" data-en="Discover Zúñiga">Descubre Zúñiga</h2>
+      <p style="color:#5a5958; font-size:clamp(15px,2vw,18px); max-width:520px; margin:0 auto; line-height:1.6;" data-es="Escucha la historia de este pueblo patrimonial o lee el relato completo a continuación." data-en="Listen to the story of this heritage village or read the full narrative below.">
+        Escucha la historia de este pueblo patrimonial o lee el relato completo a continuación.
+      </p>
+    </div>
+
+    <!-- PLAYER ES -->
+    <div id="player-zuniga-es" style="margin-bottom:20px;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">Zúñiga</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Español · Narración completa" data-en="Spanish · Full narration">Español · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-zuniga-es" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/zuaiga-A2PTyePHonsE7v4D.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-zuniga-es" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-zuniga-es">0:00</span><span id="dur-zuniga-es">4:18</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;zuniga-es&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;zuniga-es&#x27;)"><span class="msi" id="playicon-zuniga-es" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;zuniga-es&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-zuniga-es" onclick="toggleRelato(&#x27;zuniga-es&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Leer relato completo</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-zuniga-es">
+            <p>Zúñiga no es solo un pueblo: es un viaje en el tiempo. Declarado <strong>Zona Típica en 2005</strong>, este caserío de más de 260 años conserva intacta la arquitectura colonial del Valle Central chileno: muros de adobe, techos de tejas de arcilla y fachadas continuas que parecen detenidas en el siglo XVIII.</p>
+            <p>Su nombre rinde homenaje al <strong>padre Antonio de Zúñiga</strong>, sacerdote que hacia 1760 gestionó la fundación de este asentamiento en el valle del río Cachapoal. Lo que comenzó como una modesta comunidad agrícola creció junto a su calle principal, formando un trazado urbano de carácter libre que hoy es patrimonio protegido.</p>
+            <p>El corazón espiritual y arquitectónico de Zúñiga es la <strong>Parroquia Nuestra Señora de la Merced</strong>, declarada Monumento Histórico en 2005 junto a otros tres inmuebles: la Casa Parroquial, la Casa Guillermo Cáceres y la Capilla del Cura Zúñiga. Estos cuatro monumentos testimonian la importancia patrimonial de un pueblo que supo preservar su identidad frente al paso del tiempo.</p>
+            <p>Pero Zúñiga también es tierra de memoria profunda. A pocos kilómetros se encuentra el <strong>Museo Escuela Laguna Tagua Tagua</strong>, donde se conservan fósiles de la megafauna que habitó la antigua laguna: mastodontes, caballos americanos y ciervos gigantes de hace más de 12.000 años. Este museo, nacido de la iniciativa de la comunidad escolar en 2004, conecta el pasado paleontológico con la identidad cultural del valle.</p>
+            <p>Hoy, Zúñiga es un oasis de paz donde el silencio de sus calles empedradas, el aroma a adobe después de la lluvia y la hospitalidad de sus vecinos invitan a detenerse. Un lugar donde el patrimonio no se exhibe en vitrinas, sino que se vive en cada casa, en cada teja, en cada historia que los mayores aún recuerdan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYER EN -->
+    <div id="player-zuniga-en" style="margin-bottom:20px; display:none;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">Zúñiga</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Inglés · Narración completa" data-en="English · Full narration">Inglés · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-zuniga-en" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/zuaiga-9pQbpbu3xcHHSAH2.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-zuniga-en" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-zuniga-en">0:00</span><span id="dur-zuniga-en">1:53</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;zuniga-en&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;zuniga-en&#x27;)"><span class="msi" id="playicon-zuniga-en" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;zuniga-en&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-zuniga-en" onclick="toggleRelato(&#x27;zuniga-en&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Read the full story</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-zuniga-en">
+            <p>Zúñiga is not just a village — it's a journey through time. Declared a <strong>Typical Zone in 2005</strong>, this 260-year-old settlement preserves intact the colonial architecture of Chile's Central Valley: adobe walls, clay tile roofs, and continuous facades that seem frozen in the 18th century.</p>
+            <p>Its name honors <strong>Father Antonio de Zúñiga</strong>, a priest who around 1760 managed the founding of this settlement in the Cachapoal River valley. What began as a modest agricultural community grew along its main street, forming a free-form urban layout that is now protected heritage.</p>
+            <p>The spiritual and architectural heart of Zúñiga is the <strong>Parroquia Nuestra Señora de la Merced</strong>, declared a Historical Monument in 2005 along with three other properties: the Parish House, Casa Guillermo Cáceres, and the Capilla del Cura Zúñiga. These four monuments testify to the heritage importance of a village that preserved its identity against the passage of time.</p>
+            <p>But Zúñiga is also land of deep memory. A few kilometers away lies the <strong>Museo Escuela Laguna Tagua Tagua</strong>, where fossils of the megafauna that inhabited the ancient lake are preserved: mastodons, American horses, and giant deer from over 12,000 years ago. This museum, born from the initiative of the school community in 2004, connects the paleontological past with the cultural identity of the valley.</p>
+            <p>Today, Zúñiga is an oasis of peace where the silence of its cobblestone streets, the scent of adobe after rain, and the hospitality of its neighbors invite you to pause. A place where heritage is not displayed in showcases, but lived in every house, every tile, every story that the elders still remember.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ¿SABÍAS QUÉ? + PARA TU VISITA
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(180deg,#fdf8f8 0%,#f4f0ef 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+
+    <div style="display:grid; grid-template-columns:1fr; gap:32px;">
+      <style>@media(min-width:768px){.info-grid{grid-template-columns:1fr 1fr !important;}}</style>
+      <div class="info-grid" style="display:grid;grid-template-columns:1fr;gap:32px;align-items:stretch;">
+
+        <!-- ¿Sabías qué? -->
+        <div style="border-radius:16px;padding:24px;color:#fff;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);box-shadow:0 6px 24px rgba(0,0,0,0.2);display:flex;flex-direction:column;justify-content:center;">
+          <span class="msi" style="color:#B48F32;font-size:30px;display:block;margin-bottom:12px;">auto_stories</span>
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:20px;font-weight:700;margin-bottom:8px;" data-es="¿Sabías qué?" data-en="Did You Know?">¿Sabías qué?</h4>
+          <p style="color:rgba(255,255,255,0.8);font-size:14px;line-height:1.7;margin:0;" data-es="Zúñiga fue severamente dañado por el terremoto de 2010, pero la comunidad logró restaurar su zona patrimonial manteniendo las técnicas originales de construcción en adobe y tejas." data-en="Zúñiga was severely damaged by the 2010 earthquake, but the community managed to restore its heritage zone maintaining the original adobe and tile construction techniques.">
+            Zúñiga fue severamente dañado por el terremoto de 2010, pero la comunidad logró restaurar su zona patrimonial manteniendo las <span style="color:#B48F32;font-weight:600;">técnicas originales de construcción en adobe y tejas</span>.
+          </p>
+        </div>
+
+        <!-- Para tu visita -->
+        <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:center;">
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:20px;" data-es="Para tu visita" data-en="Tips for Your Visit">Para tu visita</h4>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">volume_off</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Silencio" data-en="Silence">Silencio</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Es un pueblo habitado. Respeta la tranquilidad de los vecinos." data-en="It&#x27;s a inhabited village. Respect the neighbors&#x27; peace.">Es un pueblo habitado. Respeta la tranquilidad de los vecinos.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">photo_camera</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Fotografías" data-en="Photography">Fotografías</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Pide permiso antes de fotografiar propiedades privadas." data-en="Ask permission before photographing private properties.">Pide permiso antes de fotografiar propiedades privadas.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">restaurant</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Gastronomía" data-en="Gastronomy">Gastronomía</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Prueba las empanadas de horno y el pan amasado local." data-en="Try local oven-baked empanadas and handmade bread.">Prueba las empanadas de horno y el pan amasado local.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ACTIVIDADES Y LUGARES DE INTERÉS
+══════════════════════════════════════ -->
+<section style="background:#fff; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Explora la zona" data-en="Explore the area">Explora la zona</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Qué ver y hacer en Zúñiga" data-en="What to See and Do in Zúñiga">Qué ver y hacer en Zúñiga</h2>
+      <p style="color:#5a5958;font-size:15px;max-width:500px;margin:0 auto;line-height:1.6;" data-es="Descubre el patrimonio, la naturaleza y la cultura de este pueblo y sus alrededores." data-en="Discover the heritage, nature and culture of this village and its surroundings.">
+        Descubre el patrimonio, la naturaleza y la cultura de este pueblo y sus alrededores.
+      </p>
+    </div>
+
+    <style>@media(min-width:768px){.act-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+    <div class="act-grid" style="display:grid;grid-template-columns:1fr;gap:20px;">
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#B48F32;font-size:24px;">account_balance</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Patrimonio Arquitectónico" data-en="Architectural Heritage">Patrimonio Arquitectónico</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Recorrido por el Pueblo Patrimonial" data-en="Heritage Village Tour">Recorrido por el Pueblo Patrimonial</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Recorre las calles de Zúñiga y descubre sus joyas arquitectónicas: la Parroquia Nuestra Señora de la Merced, Casa Lisboa, Casa Pulley, Casa Schneider, la Fachada Casa Pastoral y la Fachada Casa Guillermo Cáceres. Cada construcción cuenta más de 260 años de historia colonial." data-en="Walk through the streets of Zúñiga and discover its architectural gems: the Parroquia Nuestra Señora de la Merced, Casa Lisboa, Casa Pulley, Casa Schneider, the Pastoral House Facade, and the Guillermo Cáceres House Facade. Each building tells over 260 years of colonial history.">
+          Recorre las calles de Zúñiga y descubre sus joyas arquitectónicas: la Parroquia Nuestra Señora de la Merced, Casa Lisboa, Casa Pulley, Casa Schneider, la Fachada Casa Pastoral y la Fachada Casa Guillermo Cáceres. Cada construcción cuenta más de 260 años de historia colonial.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">hotel</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Alojamiento" data-en="Lodging">Alojamiento</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Alojamientos Cercanos" data-en="Nearby Lodging">Alojamientos Cercanos</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Hotel Los Pequeñes: alojamiento rural con vista a los viñedos y piscina. Hacienda Santa Clara: histórica hacienda del siglo XIX convertida en hotel boutique. Hotel Vieja Escuela: antigua escuela rural transformada en hotel con encanto patrimonial." data-en="Hotel Los Pequeñes: rural lodging with vineyard views and pool. Hacienda Santa Clara: historic 19th-century hacienda converted into a boutique hotel. Hotel Vieja Escuela: old rural school transformed into a charming heritage hotel.">
+          <strong>Hotel Los Pequeñes:</strong> alojamiento rural con vista a los viñedos y piscina. <strong>Hacienda Santa Clara:</strong> histórica hacienda del siglo XIX convertida en hotel boutique. <strong>Hotel Vieja Escuela:</strong> antigua escuela rural transformada en hotel con encanto patrimonial.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#DAA520,#FFD700);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">cookie</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Experiencias Locales" data-en="Local Experiences">Experiencias Locales</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Sabores y Oficios del Valle" data-en="Valley Flavors &#x26; Crafts">Sabores y Oficios del Valle</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Pastelería Rosita: repostería tradicional frente a la plaza con recetas familiares centenarias. Apicultura en Toquihua: visita apiarios y aprende sobre producción de miel artesanal. Vivero Huertos Tunca: plantas nativas y talleres de jardinería sustentable." data-en="Pastelería Rosita: traditional bakery facing the plaza with century-old family recipes. Beekeeping in Toquihua: visit apiaries and learn about artisanal honey production. Huertos Tunca Nursery: native plants and sustainable gardening workshops.">
+          <strong>Pastelería Rosita:</strong> repostería tradicional frente a la plaza con recetas familiares centenarias. <strong>Apicultura en Toquihua:</strong> visita apiarios y aprende sobre producción de miel artesanal. <strong>Vivero Huertos Tunca:</strong> plantas nativas y talleres de jardinería sustentable.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════
+     SIGUIENTE HITO: PARROQUIA DE PENCAHUE
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#1c1b1b 0%,#2a2928 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <span style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;display:block;margin-bottom:8px;" data-es="Continúa el recorrido" data-en="Continue the tour">Continúa el recorrido</span>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#fff;margin:0;" data-es="Próximo hito más cercano" data-en="Nearest Next Stop">Próximo hito más cercano</h2>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;align-items:center;gap:24px;">
+      <style>@media(min-width:640px){.pencahue-inner{flex-direction:row !important;}}</style>
+      <div class="pencahue-inner" style="display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;">
+            <span class="msi" style="color:#fff;font-size:32px;">church</span>
+          </div>
+          <span style="color:rgba(255,255,255,0.45);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;" data-es="Hito #03" data-en="Stop #03">Hito #03</span>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <style>@media(min-width:640px){.pencahue-text{text-align:left !important;}}</style>
+          <div class="pencahue-text" style="text-align:center;">
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Parroquia Santo Toribio de Pencahue</h3>
+            <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7;margin-bottom:16px;" data-es="Hay lugares que guardan secretos en sus piedras. Pencahue guarda uno de los más hermosos: la historia de un sacerdote que, cuando la muerte llegó al valle, decidió que nadie enfrentaría el dolor solo." data-en="There are places that keep secrets in their stones. Pencahue holds one of the most beautiful: the story of a priest who, when death came to the valley, decided that no one would face pain alone.">
+              Hay lugares que guardan secretos en sus piedras. Pencahue guarda uno de los más hermosos: la historia de un sacerdote que, cuando la muerte llegó al valle, decidió que <span style="color:#B48F32;font-weight:600;">nadie enfrentaría el dolor solo</span>.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin-bottom:0;">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">headphones</span>
+                <span data-es="Audio disponible ES/EN" data-en="Audio available ES/EN">Audio disponible ES/EN</span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">directions_car</span>
+                <span data-es="~15 min en auto desde Zúñiga" data-en="~15 min by car from Zúñiga">~15 min en auto desde Zúñiga</span>
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&#x26;query=-34.4325458,-71.1216292" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B48F32,#d4a84a);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:12px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity=&#x27;0.85&#x27;;this.style.transform=&#x27;translateY(-1px)&#x27;" onmouseout="this.style.opacity=&#x27;1&#x27;;this.style.transform=&#x27;translateY(0)&#x27;">
+                <span class="msi" style="font-size:18px;">map</span>
+                <span data-es="Cómo llegar a Pencahue" data-en="How to get to Pencahue">Cómo llegar a Pencahue</span>
+                <span class="msi" style="font-size:18px;">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════
+     ESTADÍSTICAS
+══════════════════════════════════════ -->
+<section style="background:#f4f0ef; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Estadísticas" data-en="Statistics">Estadísticas</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#1c1b1b;margin-bottom:6px;" data-es="Exploradores de Zúñiga" data-en="Zúñiga Explorers">Exploradores de Zúñiga</h2>
+      <p style="color:#5a5958;font-size:14px;max-width:420px;margin:0 auto;" data-es="Personas que han visitado este pueblo patrimonial y escuchado su historia." data-en="People who have visited this heritage village and listened to its story.">
+        Personas que han visitado este pueblo patrimonial y escuchado su historia.
+      </p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="stats-toggle-btn" id="stats-toggle-zuniga" onclick="toggleStatsZuniga()">
+        <span class="msi" style="font-size:18px;">bar_chart</span>
+        <span id="stats-toggle-text-zuniga" data-es="Ver estadísticas" data-en="View statistics">Ver estadísticas</span>
+        <span class="msi arrow-icon" style="font-size:18px;">expand_more</span>
+      </button>
+    </div>
+
+    <div class="stats-container" id="stats-container-zuniga">
+      <style>@media(min-width:640px){.stat-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+      <div class="stat-grid" style="display:grid;grid-template-columns:1fr;gap:16px;">
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">groups</span>
+          <div class="stat-num" id="stat-zuniga-visitas">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Visitas totales" data-en="Total Visits">Visitas totales</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">headphones</span>
+          <div class="stat-num" id="stat-zuniga-audio-es">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Español" data-en="Plays in Spanish">Reproducciones en Español</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">public</span>
+          <div class="stat-num" id="stat-zuniga-audio-en">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Inglés" data-en="Plays in English">Reproducciones en Inglés</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#5a5958;margin-top:16px;opacity:0.6;" data-es="Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio." data-en="Counters update each time someone visits the page or plays an audio.">
+        Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCRIPTS ── -->
+<script>
+// ── SINCRONIZACIÓN DE IDIOMA ──────────────────────────────────────────────
+var _lastLangZuniga = null;
+
+function applyLangZuniga(l) {
+  if (_lastLangZuniga === l) return;
+  _lastLangZuniga = l;
+  localStorage.setItem('audioTourLangZuniga', l);
+  document.documentElement.lang = l;
+
+  document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+
+  var pEs = document.getElementById('player-zuniga-es');
+  var pEn = document.getElementById('player-zuniga-en');
+  if (pEs && pEn) {
+    pEs.style.display = (l === 'es') ? 'block' : 'none';
+    pEn.style.display = (l === 'en') ? 'block' : 'none';
+  }
+}
+
+applyLangZuniga(localStorage.getItem('audioTourLangZuniga') || 'es');
+
+setInterval(function() {
+  var stored = localStorage.getItem('audioTourLangZuniga') || 'es';
+  if (stored !== _lastLangZuniga) applyLangZuniga(stored);
+}, 300);
+
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'audioTourLangZuniga' && (e.data.lang === 'es' || e.data.lang === 'en')) {
+    applyLangZuniga(e.data.lang);
+  }
+});
+
+window.setLangZuniga = applyLangZuniga;
+window.setAudioTourLanguageZuniga = applyLangZuniga;
+
+// ── ESTADÍSTICAS ──────────────────────────────────────────────────────────
+var STORAGE_KEY_ZUNIGA_VISITS   = 'zuniga-visits';
+var STORAGE_KEY_ZUNIGA_PLAYS_ES = 'zuniga-plays-es';
+var STORAGE_KEY_ZUNIGA_PLAYS_EN = 'zuniga-plays-en';
+
+async function getCountZuniga(key) {
+  try { if (window.storage) { var r = await window.storage.get(key, true); return r ? parseInt(r.value)||0 : 0; } } catch(e) {}
+  return parseInt(localStorage.getItem(key)) || 0;
+}
+async function setCountZuniga(key, val) {
+  try { if (window.storage) { await window.storage.set(key, String(val), true); return; } } catch(e) {}
+  localStorage.setItem(key, String(val));
+}
+async function incrementZuniga(key) { var v = (await getCountZuniga(key)) + 1; await setCountZuniga(key, v); return v; }
+async function refreshStatsZuniga() {
+  document.getElementById('stat-zuniga-visitas').textContent   = (await getCountZuniga(STORAGE_KEY_ZUNIGA_VISITS)).toLocaleString();
+  document.getElementById('stat-zuniga-audio-es').textContent = (await getCountZuniga(STORAGE_KEY_ZUNIGA_PLAYS_ES)).toLocaleString();
+  document.getElementById('stat-zuniga-audio-en').textContent = (await getCountZuniga(STORAGE_KEY_ZUNIGA_PLAYS_EN)).toLocaleString();
+}
+(async function() { await incrementZuniga(STORAGE_KEY_ZUNIGA_VISITS); await refreshStatsZuniga(); })();
+
+function toggleStatsZuniga() {
+  var container = document.getElementById('stats-container-zuniga');
+  var btn = document.getElementById('stats-toggle-zuniga');
+  var textEl = document.getElementById('stats-toggle-text-zuniga');
+  var isOpen = container.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  var lang = localStorage.getItem('audioTourLangZuniga') || 'es';
+  textEl.setAttribute('data-es', isOpen ? 'Ocultar estadísticas' : 'Ver estadísticas');
+  textEl.setAttribute('data-en', isOpen ? 'Hide statistics' : 'View statistics');
+  textEl.textContent = textEl.getAttribute('data-' + lang);
+}
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+function fmt(s) {
+  if (isNaN(s) || !isFinite(s)) return '--:--';
+  var m = Math.floor(s/60), ss = Math.floor(s%60);
+  return m + ':' + String(ss).padStart(2,'0');
+}
+var playedOnceZuniga = { 'zuniga-es': false, 'zuniga-en': false };
+
+function togglePlay(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var icon  = document.getElementById('playicon-' + lang);
+  var other = lang === 'zuniga-es' ? 'zuniga-en' : 'zuniga-es';
+  var otherAudio = document.getElementById('audio-' + other);
+  var otherIcon  = document.getElementById('playicon-' + other);
+  if (!audio.paused) {
+    audio.pause(); icon.textContent = 'play_arrow';
+  } else {
+    otherAudio.pause();
+    if (otherIcon) otherIcon.textContent = 'play_arrow';
+    audio.play().catch(function(e){ console.warn(e); });
+    icon.textContent = 'pause';
+    if (!playedOnceZuniga[lang]) {
+      playedOnceZuniga[lang] = true;
+      var key = lang === 'zuniga-es' ? STORAGE_KEY_ZUNIGA_PLAYS_ES : STORAGE_KEY_ZUNIGA_PLAYS_EN;
+      incrementZuniga(key).then(refreshStatsZuniga);
+    }
+  }
+}
+function skip(lang, sec) {
+  var audio = document.getElementById('audio-' + lang);
+  audio.currentTime = Math.max(0, Math.min(audio.duration||0, audio.currentTime + sec));
+}
+function toggleRelato(lang) {
+  var box = document.getElementById('relato-' + lang);
+  var btn = document.getElementById('rbtn-' + lang);
+  var open = box.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  if (open) setTimeout(function(){ box.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 100);
+}
+['zuniga-es','zuniga-en'].forEach(function(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var prog  = document.getElementById('prog-' + lang);
+  var cur   = document.getElementById('cur-' + lang);
+  var dur   = document.getElementById('dur-' + lang);
+  if (!audio) return;
+  audio.addEventListener('loadedmetadata', function(){ dur.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function() {
+    cur.textContent = fmt(audio.currentTime);
+    if (audio.duration) {
+      var p = (audio.currentTime / audio.duration) * 100;
+      prog.value = p;
+      prog.style.setProperty('--prog', p + '%');
+    }
+  });
+  audio.addEventListener('ended', function(){ document.getElementById('playicon-' + lang).textContent = 'play_arrow'; });
+  prog.addEventListener('input', function(){ if (audio.duration) audio.currentTime = (prog.value/100)*audio.duration; });
+});
+</script>
+

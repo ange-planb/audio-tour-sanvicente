@@ -1,0 +1,624 @@
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencahue – Sección Audio + Historia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/css/hito-contenido.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,1,0&#x26;display=swap&#x26;icon_names=account_balance,agriculture,arrow_forward,auto_stories,bakery_dining,bar_chart,celebration,church,coffee,cookie,directions_car,do_not_touch,eco,expand_more,explore,forward_10,groups,headphones,hide_source,hiking,hotel,info,kayaking,landscape,location_city,map,menu_book,museum,nights_stay,park,pause,pedal_bike,person,photo_camera,play_arrow,pool,public,replay_10,restaurant,safety_divider,school,shield,skull,store,terrain,train,volume_off,water,water_drop" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #fdf8f8;
+    color: #1c1b1b;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+
+  section {
+    width: 100%;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .inner {
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .inner-wide {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .msi {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal; font-style: normal;
+    font-size: 24px; line-height: 1;
+    display: inline-block; vertical-align: middle;
+    text-transform: none; letter-spacing: normal;
+    white-space: nowrap; direction: ltr;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .eyebrow .line { display: block; width: 40px; height: 2px; background: #B48F32; }
+  .eyebrow .lbl {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #B48F32;
+  }
+
+  .progress-bar {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 5px; border-radius: 99px;
+    background: linear-gradient(to right, #B48F32 var(--prog, 0%), #e0dbd9 var(--prog, 0%));
+    outline: none; cursor: pointer; display: block; margin-bottom: 10px;
+  }
+  .progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px; background: #B48F32; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(180,143,50,0.45); transition: transform 0.2s;
+  }
+  .progress-bar::-webkit-slider-thumb:hover { transform: scale(1.25); }
+  .progress-bar::-moz-range-thumb {
+    width: 18px; height: 18px; background: #B48F32;
+    border-radius: 50%; border: none; cursor: pointer;
+  }
+
+  .play-btn {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: #1c1b1b; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+  }
+  .play-btn:hover {
+    background: linear-gradient(135deg, #B48F32, #d4a84a);
+    transform: scale(1.08); box-shadow: 0 8px 24px rgba(180,143,50,0.45);
+  }
+  .play-btn:active { transform: scale(0.95); }
+
+  .ctrl-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #fff; border: 1.5px solid rgba(180,143,50,0.25);
+    color: #5a5958; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .ctrl-btn:hover { background: #B48F32; color: #fff; border-color: #B48F32; transform: scale(1.08); }
+
+  .relato-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 13px 18px;
+    border: 1.5px solid #B48F32; border-radius: 10px;
+    background: transparent; color: #B48F32;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.03em;
+    cursor: pointer; transition: all 0.25s ease; text-align: left;
+  }
+  .relato-btn:hover { background: #B48F32; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(180,143,50,0.3); }
+  .relato-btn .arrow { margin-left: auto; transition: transform 0.3s; }
+  .relato-btn.open .arrow { transform: rotate(180deg); }
+  .relato-box {
+    display: none; margin-top: 14px; padding: 22px 24px;
+    background: #fff; border-radius: 12px;
+    border-left: 4px solid #B48F32;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeDown 0.35s ease;
+  }
+  .relato-box.open { display: block; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .relato-box p { font-size: 15px; line-height: 1.85; color: #2c2c2c; margin-bottom: 14px; }
+  .relato-box p:last-child { margin-bottom: 0; }
+  .relato-box strong { color: #1c1b1b; font-weight: 700; }
+
+  .activity-card {
+    background: #fff; border-radius: 14px; padding: 22px;
+    border: 1.5px solid rgba(180,143,50,0.15);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(180,143,50,0.15); }
+
+  .stat-card {
+    background: #fff; border-radius: 14px; padding: 20px;
+    border: 1.5px solid rgba(180,143,50,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: "Source Serif 4", serif;
+    font-size: 36px; font-weight: 700; color: #B48F32; line-height: 1;
+  }
+  .stats-toggle-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; background: transparent;
+    border: 2px solid #B48F32; border-radius: 10px;
+    color: #B48F32; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.3s ease;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+  .stats-toggle-btn:hover { background: #B48F32; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(180,143,50,0.3); }
+  .stats-toggle-btn .arrow-icon { transition: transform 0.3s ease; }
+  .stats-toggle-btn.open .arrow-icon { transform: rotate(180deg); }
+  .stats-container {
+    max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+    margin-top: 0;
+  }
+  .stats-container.open { max-height: 600px; opacity: 1; margin-top: 24px; }
+</style>
+
+
+
+<!-- ══════════════════════════════════════
+     AUDIO PLAYERS
+══════════════════════════════════════ -->
+<section id="audiopencahue" style="background:#fdf8f8; padding-top:40px; padding-bottom:32px;">
+  <div class="inner">
+
+    <div style="text-align:center; margin-bottom:40px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Audio Tour" data-en="Audio Tour">Audio Tour</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif; font-size:clamp(26px,4vw,36px); font-weight:700; color:#1c1b1b; margin-bottom:12px;" data-es="Descubre Pencahue" data-en="Discover Pencahue">Descubre Pencahue</h2>
+      <p style="color:#5a5958; font-size:clamp(15px,2vw,18px); max-width:520px; margin:0 auto; line-height:1.6;" data-es="Escucha la historia del corazón palpitante del valle o lee el relato completo a continuación." data-en="Listen to the story of the beating heart of the valley or read the full narrative below.">
+        Escucha la historia del corazón palpitante del valle o lee el relato completo a continuación.
+      </p>
+    </div>
+
+    <!-- PLAYER ES -->
+    <div id="player-pencahue-es" style="margin-bottom:20px;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">Parroquia de Pencahue</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Español · Narración completa" data-en="Spanish · Full narration">Español · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-pencahue-es" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/parroquia-de-pencahue-TTBcMyzuvWHseami.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-pencahue-es" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-pencahue-es">0:00</span><span id="dur-pencahue-es">2:41</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;pencahue-es&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;pencahue-es&#x27;)"><span class="msi" id="playicon-pencahue-es" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;pencahue-es&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-pencahue-es" onclick="toggleRelato(&#x27;pencahue-es&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Leer relato completo</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-pencahue-es">
+            <p>Mucho antes de que San Vicente existiera como pueblo, Pencahue ya era el <strong>corazón palpitante de este valle</strong>. Por aquí corría el camino principal hacia la costa, y era el lugar donde la vida comunal se concentraba: en la esquina de Callejones se llevaban los registros civiles, una estafeta organizaba las cartas que llegaban en tren, y las familias del entorno se reunían para resolver, celebrar y tejer el día a día.</p>
+            <p>La primera capilla, erigida hacia <strong>1745</strong> cerca de lo que hoy es la subestación eléctrica, fue testigo silencioso de esos encuentros y resistió los terremotos que sacudieron la tierra. Siglos después, con la llegada de los padres Barnabitas y la visión del <strong>padre Julio Piretto Pes</strong>, se reconstruyó el templo que hoy ves. Su arquitecto, <strong>Augusto Mesa</strong>, tuvo el acierto de conservar los antiguos corredores de adobe, dejando que la arquitectura misma funcione como un puente entre épocas.</p>
+            <p>Pero la verdadera historia de este lugar no se escribe en piedra, sino en el coraje de quienes lo habitaron en tiempos de sombra.</p>
+            <p><strong>¿Sabes quién fue el padre David Miguel Señoré?</strong> No solo el primer sacerdote registrado de esta parroquia, sino el hombre que, cuando la enfermedad azotó el valle entre 1890 y 1915, se negó a dejar a su pueblo solo. La tuberculosis llegó sin aviso. Para contenerla, se prohibió enterrar a los fallecidos en los camposantos públicos. Se abrieron fosas comunes y, aquí mismo, <strong>don Abelino Rojas Zamorano</strong> cedió un terreno para un lazareto: un refugio de aislamiento donde se cuidaba a los enfermos.</p>
+            <p>En una época sin remedios modernos, donde la medicina apenas alcanzaba para consolar, el padre David se convirtió en el eje de una red silenciosa de solidaridad. Organizó a vecinos sanos para recoger a los enfermos, acompañar a las familias y garantizar que ningún cuerpo quedara sin sepultura. Muchos descansaron al fondo de sus sitios o junto a los caminos, como la niña que la memoria local aún recuerda en la gruta de Tunca El Medio. <strong>Él no solo oficiaba ritos; era mensajero, enfermero, sepulturero y, sobre todo, testigo de un dolor que compartía sin reservas.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYER EN -->
+    <div id="player-pencahue-en" style="margin-bottom:20px; display:none;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">Parroquia de Pencahue</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Inglés · Narración completa" data-en="English · Full narration">Inglés · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-pencahue-en" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/parroquia-de-pencahue-fhfGWDyADNDlrF47.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-pencahue-en" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-pencahue-en">0:00</span><span id="dur-pencahue-en">1:58</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;pencahue-en&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;pencahue-en&#x27;)"><span class="msi" id="playicon-pencahue-en" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;pencahue-en&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-pencahue-en" onclick="toggleRelato(&#x27;pencahue-en&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Read the full story</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-pencahue-en">
+            <p>Long before San Vicente was a town, Pencahue was the <strong>beating heart of the valley</strong>. The main road to the coast ran through here, and it was the center of community life: at the Callejones corner, civil records were kept, a postal station organized the mail, and families gathered to weave their daily lives.</p>
+            <p>The first chapel, built around <strong>1745</strong>, survived countless earthquakes. Centuries later, with the arrival of the Barnabite fathers and the vision of <strong>Father Julio Piretto Pes</strong>, the temple you see today was reconstructed. Its architect, <strong>Augusto Mesa</strong>, wisely preserved the old adobe corridors, allowing the architecture to function as a bridge between eras.</p>
+            <p>The true history of this place, however, is found in the courage of <strong>Father David Miguel Señoré</strong>. When tuberculosis ravaged the valley between 1890 and 1915, and public cemeteries were closed to victims, he refused to leave his people. Alongside <strong>Don Abelino Rojas Zamorano</strong>, who donated land for a lazaretto (isolation ward), Father David became the axis of a silent network of solidarity. He organized neighbors to care for the sick and ensured that no one — not even those buried along the roads — was left without a dignified burial. He was a messenger, nurse, and gravedigger to his people, a witness to a pain he shared without reserve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ¿SABÍAS QUÉ? + PARA TU VISITA
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(180deg,#fdf8f8 0%,#f4f0ef 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+
+    <div style="display:grid; grid-template-columns:1fr; gap:32px;">
+      <style>@media(min-width:768px){.info-grid{grid-template-columns:1fr 1fr !important;}}</style>
+      <div class="info-grid" style="display:grid;grid-template-columns:1fr;gap:32px;align-items:stretch;">
+
+        <!-- ¿Sabías qué? -->
+        <div style="border-radius:16px;padding:24px;color:#fff;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);box-shadow:0 6px 24px rgba(0,0,0,0.2);display:flex;flex-direction:column;justify-content:center;">
+          <span class="msi" style="color:#B48F32;font-size:30px;display:block;margin-bottom:12px;">auto_stories</span>
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:20px;font-weight:700;margin-bottom:8px;" data-es="¿Sabías qué?" data-en="Did You Know?">¿Sabías qué?</h4>
+          <p style="color:rgba(255,255,255,0.8);font-size:14px;line-height:1.7;margin:0;" data-es="La primera capilla de Pencahue, construida hacia 1745, resistió siglos de terremotos. El arquitecto Augusto Mesa conservó sus antiguos corredores de adobe al reconstruir el templo actual, creando un puente vivo entre dos épocas." data-en="The first chapel of Pencahue, built around 1745, withstood centuries of earthquakes. Architect Augusto Mesa preserved its old adobe corridors when reconstructing the current temple, creating a living bridge between two eras.">
+            La primera capilla de Pencahue, construida hacia <span style="color:#B48F32;font-weight:600;">1745</span>, resistió siglos de terremotos. El arquitecto Augusto Mesa conservó sus antiguos corredores de adobe al reconstruir el templo actual, creando un puente vivo entre dos épocas.
+          </p>
+        </div>
+
+        <!-- Para tu visita -->
+        <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:center;">
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:20px;" data-es="Para tu visita" data-en="Tips for Your Visit">Para tu visita</h4>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">church</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Lugar de culto activo" data-en="Active place of worship">Lugar de culto activo</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="La parroquia sigue siendo centro espiritual de la comunidad. Respeta los horarios de misa y los momentos de oración." data-en="The parish remains the spiritual center of the community. Respect mass times and moments of prayer.">La parroquia sigue siendo centro espiritual de la comunidad. Respeta los horarios de misa y los momentos de oración.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">volume_off</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Silencio" data-en="Silence">Silencio</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Mantén un tono de voz bajo al interior del templo para no perturbar a quienes oran." data-en="Keep a low voice inside the temple so as not to disturb those praying.">Mantén un tono de voz bajo al interior del templo para no perturbar a quienes oran.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">photo_camera</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Fotografías" data-en="Photography">Fotografías</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Puedes tomar fotos de la arquitectura, pero evita el flash y no fotografíes a personas sin su permiso." data-en="You may take photos of the architecture, but avoid flash and do not photograph people without permission.">Puedes tomar fotos de la arquitectura, pero evita el flash y no fotografíes a personas sin su permiso.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ACTIVIDADES Y LUGARES DE INTERÉS
+══════════════════════════════════════ -->
+<section style="background:#fff; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Explora la zona" data-en="Explore the area">Explora la zona</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Qué ver y hacer en Pencahue" data-en="What to See and Do in Pencahue">Qué ver y hacer en Pencahue</h2>
+      <p style="color:#5a5958;font-size:15px;max-width:500px;margin:0 auto;line-height:1.6;" data-es="Descubre la gastronomía, la recreación y la naturaleza de este sector y sus alrededores." data-en="Discover the gastronomy, recreation and nature of this area and its surroundings.">
+        Descubre la gastronomía, la recreación y la naturaleza de este sector y sus alrededores.
+      </p>
+    </div>
+
+    <style>@media(min-width:768px){.act-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+    <div class="act-grid" style="display:grid;grid-template-columns:1fr;gap:20px;">
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">restaurant</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Gastronomía y Eventos" data-en="Gastronomy &#x26; Events">Gastronomía y Eventos</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="El Quincho de Pencahue" data-en="El Quincho de Pencahue">El Quincho de Pencahue</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Punto de encuentro gastronómico muy popular en el sector de Pencahue. Ambiente campestre ideal para disfrutar en familia o con amigos, con amplio horario de atención especialmente hacia los fines de semana." data-en="A very popular gastronomic meeting point in the Pencahue area. Ideal countryside atmosphere to enjoy with family or friends, with extended hours especially on weekends.">
+          Punto de encuentro gastronómico muy popular en el sector de Pencahue. Ambiente campestre ideal para disfrutar en familia o con amigos, con amplio horario de atención especialmente hacia los fines de semana.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#4a90e2,#5ba3f5);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">pool</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Recreación al Aire Libre" data-en="Outdoor Recreation">Recreación al Aire Libre</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Piscinas y Camping" data-en="Pools &#x26; Camping">Piscinas y Camping</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Centro Recreacional Verde &#x26; Agua: complejo con piscinas bien cuidadas y zonas de esparcimiento en entorno verde. Camping La Toma: espacio rústico a corta distancia de la parroquia, ideal para camping tradicional y contacto directo con la naturaleza." data-en="Verde &#x26; Agua Recreational Center: complex with well-maintained pools and recreation areas in a green setting. La Toma Camping: rustic space a short distance from the parish, ideal for traditional camping and direct contact with nature.">
+          <strong>Centro Recreacional Verde &#x26; Agua:</strong> complejo con piscinas bien cuidadas y zonas de esparcimiento en entorno verde. <strong>Camping La Toma:</strong> espacio rústico a corta distancia de la parroquia, ideal para camping tradicional y contacto directo con la naturaleza.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#4a6741,#6a8a5a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">pedal_bike</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Cicloturismo y Naturaleza" data-en="Cycling &#x26; Nature">Cicloturismo y Naturaleza</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Puente Cimbra y Vivero Pencahue" data-en="Cimbra Bridge &#x26; Pencahue Nursery">Puente Cimbra y Vivero Pencahue</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Puente Cimbra: destino perfecto para paseo en bicicleta desde Pencahue hacia el río, con postales del paisaje agrícola. Vivero Pencahue: especializado en variedades de cítricos ornamentales y especies poco comunes que no se encuentran en todos lados, parada ideal para descubrir la riqueza frutícola local." data-en="Cimbra Bridge: perfect destination for a bike ride from Pencahue to the river, with postcards of the agricultural landscape. Pencahue Nursery: specialized in ornamental citrus varieties and rare species not found everywhere, ideal stop to discover the richness of local fruit production.">
+          <strong>Puente Cimbra:</strong> destino perfecto para paseo en bicicleta desde Pencahue hacia el río, con postales del paisaje agrícola. <strong>Vivero Pencahue:</strong> especializado en variedades de cítricos ornamentales y especies poco comunes que no se encuentran en todos lados, parada ideal para descubrir la riqueza frutícola local.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SIGUIENTE HITO: CABALLO DE AGUA
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#1c1b1b 0%,#2a2928 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <span style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;display:block;margin-bottom:8px;" data-es="Continúa el recorrido" data-en="Continue the tour">Continúa el recorrido</span>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#fff;margin:0;" data-es="Próximo hito más cercano" data-en="Nearest Next Stop">Próximo hito más cercano</h2>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;align-items:center;gap:24px;">
+      <style>@media(min-width:640px){.caballo-inner{flex-direction:row !important;}}</style>
+      <div class="caballo-inner" style="display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;">
+            <span class="msi" style="color:#fff;font-size:32px;">train</span>
+          </div>
+          <span style="color:rgba(255,255,255,0.45);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;" data-es="Hito #04" data-en="Stop #04">Hito #04</span>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <style>@media(min-width:640px){.caballo-text{text-align:left !important;}}</style>
+          <div class="caballo-text" style="text-align:center;">
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Caballo de Agua</h3>
+            <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7;margin-bottom:16px;" data-es="Hay lugares donde el tiempo se mide en rieles y silbatos. Caballo de Agua guarda el eco de una época en que el tren no solo traía pasajeros: traía esperanza, reencuentros y el futuro de un pueblo entero." data-en="There are places where time is measured in rails and whistles. Caballo de Agua keeps the echo of an era when the train brought not only passengers: it brought hope, reunions, and the future of an entire town.">
+              Hay lugares donde el tiempo se mide en rieles y silbatos. Caballo de Agua guarda el eco de una época en que el tren no solo traía pasajeros: traía <span style="color:#B48F32;font-weight:600;">esperanza, reencuentros y el futuro de un pueblo entero</span>.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin-bottom:0;">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">headphones</span>
+                <span data-es="Audio disponible ES/EN" data-en="Audio available ES/EN">Audio disponible ES/EN</span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">directions_car</span>
+                <span data-es="~12 min en auto desde Pencahue" data-en="~12 min by car from Pencahue">~12 min en auto desde Pencahue</span>
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&#x26;query=-34.4374221,-71.0761599" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B48F32,#d4a84a);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:12px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity=&#x27;0.85&#x27;;this.style.transform=&#x27;translateY(-1px)&#x27;" onmouseout="this.style.opacity=&#x27;1&#x27;;this.style.transform=&#x27;translateY(0)&#x27;">
+                <span class="msi" style="font-size:18px;">map</span>
+                <span data-es="Cómo llegar a Caballo de Agua" data-en="How to get to Caballo de Agua">Cómo llegar a Caballo de Agua</span>
+                <span class="msi" style="font-size:18px;">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ESTADÍSTICAS
+══════════════════════════════════════ -->
+<section style="background:#f4f0ef; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Estadísticas" data-en="Statistics">Estadísticas</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#1c1b1b;margin-bottom:6px;" data-es="Exploradores de Pencahue" data-en="Pencahue Explorers">Exploradores de Pencahue</h2>
+      <p style="color:#5a5958;font-size:14px;max-width:420px;margin:0 auto;" data-es="Personas que han visitado este hito y escuchado su historia." data-en="People who have visited this site and listened to its story.">
+        Personas que han visitado este hito y escuchado su historia.
+      </p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="stats-toggle-btn" id="stats-toggle-pencahue" onclick="toggleStatsPencahue()">
+        <span class="msi" style="font-size:18px;">bar_chart</span>
+        <span id="stats-toggle-text-pencahue" data-es="Ver estadísticas" data-en="View statistics">Ver estadísticas</span>
+        <span class="msi arrow-icon" style="font-size:18px;">expand_more</span>
+      </button>
+    </div>
+
+    <div class="stats-container" id="stats-container-pencahue">
+      <style>@media(min-width:640px){.stat-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+      <div class="stat-grid" style="display:grid;grid-template-columns:1fr;gap:16px;">
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">groups</span>
+          <div class="stat-num" id="stat-pencahue-visitas">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Visitas totales" data-en="Total Visits">Visitas totales</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">headphones</span>
+          <div class="stat-num" id="stat-pencahue-audio-es">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Español" data-en="Plays in Spanish">Reproducciones en Español</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">public</span>
+          <div class="stat-num" id="stat-pencahue-audio-en">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Inglés" data-en="Plays in English">Reproducciones en Inglés</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#5a5958;margin-top:16px;opacity:0.6;" data-es="Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio." data-en="Counters update each time someone visits the page or plays an audio.">
+        Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCRIPTS ── -->
+<script>
+// ── SINCRONIZACIÓN DE IDIOMA ──────────────────────────────────────────────
+var _lastLangPencahue = null;
+
+function applyLangPencahue(l) {
+  if (_lastLangPencahue === l) return;
+  _lastLangPencahue = l;
+  localStorage.setItem('audioTourLangPencahue', l);
+  document.documentElement.lang = l;
+
+  document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+
+  var pEs = document.getElementById('player-pencahue-es');
+  var pEn = document.getElementById('player-pencahue-en');
+  if (pEs && pEn) {
+    pEs.style.display = (l === 'es') ? 'block' : 'none';
+    pEn.style.display = (l === 'en') ? 'block' : 'none';
+  }
+}
+
+applyLangPencahue(localStorage.getItem('audioTourLangPencahue') || 'es');
+
+setInterval(function() {
+  var stored = localStorage.getItem('audioTourLangPencahue') || 'es';
+  if (stored !== _lastLangPencahue) applyLangPencahue(stored);
+}, 300);
+
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'audioTourLangPencahue' && (e.data.lang === 'es' || e.data.lang === 'en')) {
+    applyLangPencahue(e.data.lang);
+  }
+});
+
+window.setLangPencahue = applyLangPencahue;
+window.setAudioTourLanguagePencahue = applyLangPencahue;
+
+// ── ESTADÍSTICAS ──────────────────────────────────────────────────────────
+var STORAGE_KEY_PENCAHUE_VISITS   = 'pencahue-visits';
+var STORAGE_KEY_PENCAHUE_PLAYS_ES = 'pencahue-plays-es';
+var STORAGE_KEY_PENCAHUE_PLAYS_EN = 'pencahue-plays-en';
+
+async function getCountPencahue(key) {
+  try { if (window.storage) { var r = await window.storage.get(key, true); return r ? parseInt(r.value)||0 : 0; } } catch(e) {}
+  return parseInt(localStorage.getItem(key)) || 0;
+}
+async function setCountPencahue(key, val) {
+  try { if (window.storage) { await window.storage.set(key, String(val), true); return; } } catch(e) {}
+  localStorage.setItem(key, String(val));
+}
+async function incrementPencahue(key) { var v = (await getCountPencahue(key)) + 1; await setCountPencahue(key, v); return v; }
+async function refreshStatsPencahue() {
+  document.getElementById('stat-pencahue-visitas').textContent   = (await getCountPencahue(STORAGE_KEY_PENCAHUE_VISITS)).toLocaleString();
+  document.getElementById('stat-pencahue-audio-es').textContent = (await getCountPencahue(STORAGE_KEY_PENCAHUE_PLAYS_ES)).toLocaleString();
+  document.getElementById('stat-pencahue-audio-en').textContent = (await getCountPencahue(STORAGE_KEY_PENCAHUE_PLAYS_EN)).toLocaleString();
+}
+(async function() { await incrementPencahue(STORAGE_KEY_PENCAHUE_VISITS); await refreshStatsPencahue(); })();
+
+function toggleStatsPencahue() {
+  var container = document.getElementById('stats-container-pencahue');
+  var btn = document.getElementById('stats-toggle-pencahue');
+  var textEl = document.getElementById('stats-toggle-text-pencahue');
+  var isOpen = container.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  var lang = localStorage.getItem('audioTourLangPencahue') || 'es';
+  textEl.setAttribute('data-es', isOpen ? 'Ocultar estadísticas' : 'Ver estadísticas');
+  textEl.setAttribute('data-en', isOpen ? 'Hide statistics' : 'View statistics');
+  textEl.textContent = textEl.getAttribute('data-' + lang);
+}
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+function fmt(s) {
+  if (isNaN(s) || !isFinite(s)) return '--:--';
+  var m = Math.floor(s/60), ss = Math.floor(s%60);
+  return m + ':' + String(ss).padStart(2,'0');
+}
+var playedOncePencahue = { 'pencahue-es': false, 'pencahue-en': false };
+
+function togglePlay(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var icon  = document.getElementById('playicon-' + lang);
+  var other = lang === 'pencahue-es' ? 'pencahue-en' : 'pencahue-es';
+  var otherAudio = document.getElementById('audio-' + other);
+  var otherIcon  = document.getElementById('playicon-' + other);
+  if (!audio.paused) {
+    audio.pause(); icon.textContent = 'play_arrow';
+  } else {
+    otherAudio.pause();
+    if (otherIcon) otherIcon.textContent = 'play_arrow';
+    audio.play().catch(function(e){ console.warn(e); });
+    icon.textContent = 'pause';
+    if (!playedOncePencahue[lang]) {
+      playedOncePencahue[lang] = true;
+      var key = lang === 'pencahue-es' ? STORAGE_KEY_PENCAHUE_PLAYS_ES : STORAGE_KEY_PENCAHUE_PLAYS_EN;
+      incrementPencahue(key).then(refreshStatsPencahue);
+    }
+  }
+}
+function skip(lang, sec) {
+  var audio = document.getElementById('audio-' + lang);
+  audio.currentTime = Math.max(0, Math.min(audio.duration||0, audio.currentTime + sec));
+}
+function toggleRelato(lang) {
+  var box = document.getElementById('relato-' + lang);
+  var btn = document.getElementById('rbtn-' + lang);
+  var open = box.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  if (open) setTimeout(function(){ box.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 100);
+}
+['pencahue-es','pencahue-en'].forEach(function(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var prog  = document.getElementById('prog-' + lang);
+  var cur   = document.getElementById('cur-' + lang);
+  var dur   = document.getElementById('dur-' + lang);
+  if (!audio) return;
+  audio.addEventListener('loadedmetadata', function(){ dur.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function() {
+    cur.textContent = fmt(audio.currentTime);
+    if (audio.duration) {
+      var p = (audio.currentTime / audio.duration) * 100;
+      prog.value = p;
+      prog.style.setProperty('--prog', p + '%');
+    }
+  });
+  audio.addEventListener('ended', function(){ document.getElementById('playicon-' + lang).textContent = 'play_arrow'; });
+  prog.addEventListener('input', function(){ if (audio.duration) audio.currentTime = (prog.value/100)*audio.duration; });
+});
+</script>
+

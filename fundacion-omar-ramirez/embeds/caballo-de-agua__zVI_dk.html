@@ -1,0 +1,622 @@
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caballo de Agua – Sección Audio + Historia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/css/hito-contenido.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&#x26;family=Atkinson+Hyperlegible+Next:wght@400;600;700&#x26;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,1,0&#x26;display=swap&#x26;icon_names=account_balance,agriculture,arrow_forward,auto_stories,bakery_dining,bar_chart,celebration,church,coffee,cookie,directions_car,do_not_touch,eco,expand_more,explore,forward_10,groups,headphones,hide_source,hiking,hotel,info,kayaking,landscape,location_city,map,menu_book,museum,nights_stay,park,pause,pedal_bike,person,photo_camera,play_arrow,pool,public,replay_10,restaurant,safety_divider,school,shield,skull,store,terrain,train,volume_off,water,water_drop" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #fdf8f8;
+    color: #1c1b1b;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+
+  section {
+    width: 100%;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .inner {
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .inner-wide {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .msi {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal; font-style: normal;
+    font-size: 24px; line-height: 1;
+    display: inline-block; vertical-align: middle;
+    text-transform: none; letter-spacing: normal;
+    white-space: nowrap; direction: ltr;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .eyebrow .line { display: block; width: 40px; height: 2px; background: #B48F32; }
+  .eyebrow .lbl {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #B48F32;
+  }
+
+  .progress-bar {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 5px; border-radius: 99px;
+    background: linear-gradient(to right, #B48F32 var(--prog, 0%), #e0dbd9 var(--prog, 0%));
+    outline: none; cursor: pointer; display: block; margin-bottom: 10px;
+  }
+  .progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px; background: #B48F32; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(180,143,50,0.45); transition: transform 0.2s;
+  }
+  .progress-bar::-webkit-slider-thumb:hover { transform: scale(1.25); }
+  .progress-bar::-moz-range-thumb {
+    width: 18px; height: 18px; background: #B48F32;
+    border-radius: 50%; border: none; cursor: pointer;
+  }
+
+  .play-btn {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: #1c1b1b; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+  }
+  .play-btn:hover {
+    background: linear-gradient(135deg, #B48F32, #d4a84a);
+    transform: scale(1.08); box-shadow: 0 8px 24px rgba(180,143,50,0.45);
+  }
+  .play-btn:active { transform: scale(0.95); }
+
+  .ctrl-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #fff; border: 1.5px solid rgba(180,143,50,0.25);
+    color: #5a5958; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .ctrl-btn:hover { background: #B48F32; color: #fff; border-color: #B48F32; transform: scale(1.08); }
+
+  .relato-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 13px 18px;
+    border: 1.5px solid #B48F32; border-radius: 10px;
+    background: transparent; color: #B48F32;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.03em;
+    cursor: pointer; transition: all 0.25s ease; text-align: left;
+  }
+  .relato-btn:hover { background: #B48F32; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(180,143,50,0.3); }
+  .relato-btn .arrow { margin-left: auto; transition: transform 0.3s; }
+  .relato-btn.open .arrow { transform: rotate(180deg); }
+  .relato-box {
+    display: none; margin-top: 14px; padding: 22px 24px;
+    background: #fff; border-radius: 12px;
+    border-left: 4px solid #B48F32;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeDown 0.35s ease;
+  }
+  .relato-box.open { display: block; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .relato-box p { font-size: 15px; line-height: 1.85; color: #2c2c2c; margin-bottom: 14px; }
+  .relato-box p:last-child { margin-bottom: 0; }
+  .relato-box strong { color: #1c1b1b; font-weight: 700; }
+
+  .activity-card {
+    background: #fff; border-radius: 14px; padding: 22px;
+    border: 1.5px solid rgba(180,143,50,0.15);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(180,143,50,0.15); }
+
+  .stat-card {
+    background: #fff; border-radius: 14px; padding: 20px;
+    border: 1.5px solid rgba(180,143,50,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: "Source Serif 4", serif;
+    font-size: 36px; font-weight: 700; color: #B48F32; line-height: 1;
+  }
+  .stats-toggle-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; background: transparent;
+    border: 2px solid #B48F32; border-radius: 10px;
+    color: #B48F32; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.3s ease;
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+  }
+  .stats-toggle-btn:hover { background: #B48F32; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(180,143,50,0.3); }
+  .stats-toggle-btn .arrow-icon { transition: transform 0.3s ease; }
+  .stats-toggle-btn.open .arrow-icon { transform: rotate(180deg); }
+  .stats-container {
+    max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+    margin-top: 0;
+  }
+  .stats-container.open { max-height: 600px; opacity: 1; margin-top: 24px; }
+</style>
+
+
+
+<!-- ══════════════════════════════════════
+     AUDIO PLAYERS
+══════════════════════════════════════ -->
+<section id="audiocaballo" style="background:#fdf8f8; padding-top:40px; padding-bottom:32px;">
+  <div class="inner">
+
+    <div style="text-align:center; margin-bottom:40px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Audio Tour" data-en="Audio Tour">Audio Tour</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif; font-size:clamp(26px,4vw,36px); font-weight:700; color:#1c1b1b; margin-bottom:12px;" data-es="Descubre Caballo de Agua" data-en="Discover Caballo de Agua">Descubre Caballo de Agua</h2>
+      <p style="color:#5a5958; font-size:clamp(15px,2vw,18px); max-width:520px; margin:0 auto; line-height:1.6;" data-es="Escucha la historia del último vestigio de la estación ferroviaria o lee el relato completo a continuación." data-en="Listen to the story of the last remnant of the railway station or read the full narrative below.">
+        Escucha la historia del último vestigio de la estación ferroviaria o lee el relato completo a continuación.
+      </p>
+    </div>
+
+    <!-- PLAYER ES -->
+    <div id="player-caballo-es" style="margin-bottom:20px;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">Caballo de Agua</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Español · Narración completa" data-en="Spanish · Full narration">Español · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-caballo-es" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/caballo_de_agua-wRQIWIO52ictgDYq.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-caballo-es" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-caballo-es">0:00</span><span id="dur-caballo-es">5:10</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;caballo-es&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;caballo-es&#x27;)"><span class="msi" id="playicon-caballo-es" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;caballo-es&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-caballo-es" onclick="toggleRelato(&#x27;caballo-es&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Leer relato completo</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-caballo-es">
+            <p>Lo que hoy se conoce como "El caballo de agua" constituye el <strong>último vestigio material de la estación de ferrocarriles de San Vicente</strong>. Durante más de noventa años, la red ferroviaria operó como el principal eje de transporte y movilidad social en la zona. Por estas vías llegaron trabajadores temporales, familias completas e inmigrantes que, tras cruzar el océano o viajar desde Buenos Aires y Valparaíso, decidieron establecerse definitivamente en esta comuna.</p>
+            <p>La estación, emplazada originalmente en la actual <strong>Avenida Central, entre las calles Luis Brown Urzúa y Jenaro Lisboa Huerta</strong>, funcionaba como un nodo de encuentro, recepción y despedida. Cada domingo, una vez que la locomotora detenía su marcha, el <strong>Orfeón Municipal</strong>, bajo la dirección del maestro <strong>Luis Durán Aguilera</strong>, interpretaba repertorios musicales para recibir a los viajeros.</p>
+            <p>A continuación les invitamos a disfrutar de una composición musical de la cantautora toquihuana <strong>Lucy Cabezas</strong>, quien recuerda con nostalgia su infancia viajando en este tren.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYER EN -->
+    <div id="player-caballo-en" style="margin-bottom:20px; display:none;">
+      <div style="background:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.05); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:16px; padding:20px 24px; border-bottom:1px solid #f1edec;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(180,143,50,0.3);">
+            <span class="msi" style="color:#fff;font-size:22px;">headphones</span>
+          </div>
+          <div>
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:2px;">Caballo de Agua</h3>
+            <p style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+              <span data-es="Inglés · Narración completa" data-en="English · Full narration">Inglés · Narración completa</span>
+            </p>
+          </div>
+        </div>
+        <div style="padding:20px 24px; background:linear-gradient(180deg,rgba(249,244,232,0.4) 0%,#fff 100%);">
+          <audio id="audio-caballo-en" preload="metadata">
+            <source src="https://cdn.jsdelivr.net/gh/ange-planb/audio-tour-sanvicente@a115e241a0a46a142f8576d2da64276ecc31d1d1/fundacion-omar-ramirez/audio/caballo_de_agua-xAP9q9cySYhDHuM1.mp3" type="audio/mpeg">
+          </audio>
+          <input type="range" class="progress-bar" id="prog-caballo-en" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5a5958;margin-bottom:16px;">
+            <span id="cur-caballo-en">0:00</span><span id="dur-caballo-en">5:10</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+            <button class="ctrl-btn" onclick="skip(&#x27;caballo-en&#x27;,-10)"><span class="msi" style="font-size:22px;">replay_10</span></button>
+            <button class="play-btn" onclick="togglePlay(&#x27;caballo-en&#x27;)"><span class="msi" id="playicon-caballo-en" style="font-size:36px;">play_arrow</span></button>
+            <button class="ctrl-btn" onclick="skip(&#x27;caballo-en&#x27;,10)"><span class="msi" style="font-size:22px;">forward_10</span></button>
+          </div>
+        </div>
+        <div style="padding:0 24px 20px;">
+          <button class="relato-btn" id="rbtn-caballo-en" onclick="toggleRelato(&#x27;caballo-en&#x27;)">
+            <span class="msi" style="font-size:20px;">menu_book</span>
+            <span data-es="Leer relato completo" data-en="Read the full story">Read the full story</span>
+            <span class="msi arrow" style="font-size:20px;">expand_more</span>
+          </button>
+          <div class="relato-box" id="relato-caballo-en">
+            <p>What is now known as the "Water Horse" (Caballo de Agua) is the <strong>final physical echo of the San Vicente railway station</strong>. For over ninety years, the railroad was the main axis of transportation and social mobility in the area. Through these tracks came seasonal workers, entire families, and immigrants who, after crossing the ocean or traveling from Buenos Aires and Valparaíso, decided to settle permanently in this commune.</p>
+            <p>The station, originally located on what is now <strong>Central Avenue (between Luis Brown Urzúa and Jenaro Lisboa Huerta streets)</strong>, functioned as a hub for emotional reunions and farewells. Every Sunday, as the locomotive came to a halt, the <strong>Municipal Band</strong>, led by maestro <strong>Luis Durán Aguilera</strong>, would play to welcome the travelers home.</p>
+            <p>We now invite you to enjoy a musical composition by the singer-songwriter from Toquihua, <strong>Lucy Cabezas</strong>, who nostalgically recalls her childhood traveling on this train.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ¿SABÍAS QUÉ? + PARA TU VISITA
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(180deg,#fdf8f8 0%,#f4f0ef 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+
+    <div style="display:grid; grid-template-columns:1fr; gap:32px;">
+      <style>@media(min-width:768px){.info-grid{grid-template-columns:1fr 1fr !important;}}</style>
+      <div class="info-grid" style="display:grid;grid-template-columns:1fr;gap:32px;align-items:stretch;">
+
+        <!-- ¿Sabías qué? -->
+        <div style="border-radius:16px;padding:24px;color:#fff;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);box-shadow:0 6px 24px rgba(0,0,0,0.2);display:flex;flex-direction:column;justify-content:center;">
+          <span class="msi" style="color:#B48F32;font-size:30px;display:block;margin-bottom:12px;">auto_stories</span>
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:20px;font-weight:700;margin-bottom:8px;" data-es="¿Sabías qué?" data-en="Did You Know?">¿Sabías qué?</h4>
+          <p style="color:rgba(255,255,255,0.8);font-size:14px;line-height:1.7;margin:0;" data-es="Cada domingo, cuando el tren llegaba a la estación, el Orfeón Municipal dirigido por el maestro Luis Durán Aguilera interpretaba música para recibir a los viajeros. Era el momento más esperado de la semana." data-en="Every Sunday, when the train arrived at the station, the Municipal Band led by maestro Luis Durán Aguilera played music to welcome the travelers. It was the most anticipated moment of the week.">
+            Cada domingo, cuando el tren llegaba a la estación, el <span style="color:#B48F32;font-weight:600;">Orfeón Municipal</span> dirigido por el maestro Luis Durán Aguilera interpretaba música para recibir a los viajeros. Era el momento más esperado de la semana.
+          </p>
+        </div>
+
+        <!-- Para tu visita -->
+        <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:center;">
+          <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:20px;" data-es="Para tu visita" data-en="Tips for Your Visit">Para tu visita</h4>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">photo_camera</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Fotografías" data-en="Photography">Fotografías</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Este es un vestigio histórico al aire libre. Puedes tomar fotos libremente, pero respeta el entorno y no trepes sobre las estructuras." data-en="This is an open-air historical remnant. You may take photos freely, but respect the surroundings and do not climb on the structures.">Este es un vestigio histórico al aire libre. Puedes tomar fotos libremente, pero respeta el entorno y no trepes sobre las estructuras.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">park</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Respeto patrimonial" data-en="Heritage respect">Respeto patrimonial</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="No remuevas piezas ni alteres el lugar. Este vestigio es parte de la memoria colectiva de San Vicente." data-en="Do not remove pieces or alter the site. This remnant is part of San Vicente&#x27;s collective memory.">No remuevas piezas ni alteres el lugar. Este vestigio es parte de la memoria colectiva de San Vicente.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#F9F4E8;border:1.5px solid rgba(180,143,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="msi" style="color:#B48F32;font-size:18px;">info</span>
+              </div>
+              <div>
+                <p style="font-weight:700;font-size:13px;color:#1c1b1b;margin-bottom:2px;" data-es="Más información" data-en="More information">Más información</p>
+                <p style="font-size:12px;color:#5a5958;line-height:1.6;margin:0;" data-es="Visita la Oficina de Turismo en el centro de San Vicente para conocer más sobre la historia ferroviaria de la comuna." data-en="Visit the Tourism Office in downtown San Vicente to learn more about the commune&#x27;s railway history.">Visita la Oficina de Turismo en el centro de San Vicente para conocer más sobre la historia ferroviaria de la comuna.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ACTIVIDADES Y LUGARES DE INTERÉS
+══════════════════════════════════════ -->
+<section style="background:#fff; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Explora la zona" data-en="Explore the area">Explora la zona</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Qué ver y hacer en San Vicente" data-en="What to See and Do in San Vicente">Qué ver y hacer en San Vicente</h2>
+      <p style="color:#5a5958;font-size:15px;max-width:500px;margin:0 auto;line-height:1.6;" data-es="Descubre la gastronomía, la cultura y el centro cívico de la comuna a pocos minutos de aquí." data-en="Discover the gastronomy, culture and civic center of the commune just minutes from here.">
+        Descubre la gastronomía, la cultura y el centro cívico de la comuna a pocos minutos de aquí.
+      </p>
+    </div>
+
+    <style>@media(min-width:768px){.act-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+    <div class="act-grid" style="display:grid;grid-template-columns:1fr;gap:20px;">
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">restaurant</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Gastronomía Local" data-en="Local Gastronomy">Gastronomía Local</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Picadas y Restoranes del Centro" data-en="Downtown Restaurants &#x26; Picadas">Picadas y Restoranes del Centro</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="El Portalón: famoso por los completos más reconocidos de San Vicente. Tres21: cocina contemporánea en ambiente rústico. La Picada de Luchito: colaciones y sándwich, excelente ambiente y gastronomía. Todos a pocos minutos caminando desde el centro." data-en="El Portalón: famous for the most recognized hot dogs in San Vicente. Tres21: contemporary cuisine in a rustic setting. La Picada de Luchito: snacks and sandwiches, excellent atmosphere and gastronomy. All just minutes walking from downtown.">
+          <strong>El Portalón:</strong> famoso por los completos más reconocidos de San Vicente. <strong>Tres21:</strong> cocina contemporánea en ambiente rústico. <strong>La Picada de Luchito:</strong> colaciones y sándwich, excelente ambiente y gastronomía. Todos a pocos minutos caminando desde el centro.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#4a6741,#6a8a5a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#fff;font-size:24px;">park</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Centro Cívico y Cultural" data-en="Civic &#x26; Cultural Center">Centro Cívico y Cultural</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Plaza de Armas y Recorrido Urbano" data-en="Main Square &#x26; Urban Tour">Plaza de Armas y Recorrido Urbano</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Visita la Plaza de Armas con sus letras volumétricas (foto obligatoria). Recorre el centro cívico y descubre que aquí hay otro circuito de audio tour disponible. La plaza es el corazón de la vida social de San Vicente." data-en="Visit the Main Square with its volumetric letters (must-take photo). Tour the civic center and discover there&#x27;s another audio tour circuit available here. The square is the heart of San Vicente&#x27;s social life.">
+          Visita la <strong>Plaza de Armas</strong> con sus letras volumétricas (foto obligatoria). Recorre el centro cívico y descubre que aquí hay <strong>otro circuito de audio tour</strong> disponible. La plaza es el corazón de la vida social de San Vicente.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1c1b1b,#2e2d2d);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <span class="msi" style="color:#B48F32;font-size:24px;">hotel</span>
+        </div>
+        <span style="display:inline-block;background:#F9F4E8;color:#B48F32;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid rgba(180,143,50,0.2);margin-bottom:12px;" data-es="Alojamientos" data-en="Lodging">Alojamientos</span>
+        <h4 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:18px;font-weight:700;color:#1c1b1b;margin-bottom:8px;" data-es="Dónde Dormir en San Vicente" data-en="Where to Stay in San Vicente">Dónde Dormir en San Vicente</h4>
+        <p style="font-size:13px;color:#5a5958;line-height:1.7;margin:0;" data-es="Existen varios alojamientos cercanos disponibles. Puedes encontrar opciones en Airbnb o consultar en la web de la Cámara de Turismo y Oficina de Turismo para más información sobre residenciales y hoteles en el sector." data-en="There are several nearby accommodations available. You can find options on Airbnb or check the Tourism Chamber and Tourism Office website for more information about residential lodgings and hotels in the area.">
+          Existen varios alojamientos cercanos disponibles. Puedes encontrar opciones en <strong>Airbnb</strong> o consultar en la web de la <strong>Cámara de Turismo</strong> y <strong>Oficina de Turismo</strong> para más información sobre residenciales y hoteles en el sector.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SIGUIENTE HITO: PUENTE LAS GARZAS
+══════════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#1c1b1b 0%,#2a2928 100%); padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <span style="color:#B48F32;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;display:block;margin-bottom:8px;" data-es="Continúa el recorrido" data-en="Continue the tour">Continúa el recorrido</span>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#fff;margin:0;" data-es="Próximo hito más cercano" data-en="Nearest Next Stop">Próximo hito más cercano</h2>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;align-items:center;gap:24px;">
+      <style>@media(min-width:640px){.puente-inner{flex-direction:row !important;}}</style>
+      <div class="puente-inner" style="display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#B48F32,#d4a84a);display:flex;align-items:center;justify-content:center;">
+            <span class="msi" style="color:#fff;font-size:32px;">water</span>
+          </div>
+          <span style="color:rgba(255,255,255,0.45);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;" data-es="Hito #05" data-en="Stop #05">Hito #05</span>
+        </div>
+        <div style="flex:1;text-align:center;">
+          <style>@media(min-width:640px){.puente-text{text-align:left !important;}}</style>
+          <div class="puente-text" style="text-align:center;">
+            <h3 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:8px;">Puente Las Garzas</h3>
+            <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7;margin-bottom:16px;" data-es="Puente Las Garzas no es solo una estructura: es un sobreviviente que hoy protege un santuario natural donde la historia y la vida silvestre se encuentran." data-en="Las Garzas Bridge is not just a structure: it is a survivor that today protects a natural sanctuary where history and wildlife meet.">
+              Puente Las Garzas no es solo una estructura: es un <span style="color:#B48F32;font-weight:600;">sobreviviente</span> que hoy protege un santuario natural donde la historia y la vida silvestre se encuentran.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin-bottom:0;">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">headphones</span>
+                <span data-es="Audio disponible ES/EN" data-en="Audio available ES/EN">Audio disponible ES/EN</span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;padding:5px 12px;border-radius:99px;">
+                <span class="msi" style="font-size:14px;">directions_car</span>
+                <span data-es="~5 min en auto / 14 min caminando" data-en="~5 min by car / 14 min walking">~5 min en auto / 14 min caminando</span>
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&#x26;query=-34.4450433,-71.0716923" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B48F32,#d4a84a);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:12px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity=&#x27;0.85&#x27;;this.style.transform=&#x27;translateY(-1px)&#x27;" onmouseout="this.style.opacity=&#x27;1&#x27;;this.style.transform=&#x27;translateY(0)&#x27;">
+                <span class="msi" style="font-size:18px;">map</span>
+                <span data-es="Cómo llegar a Puente Las Garzas" data-en="How to get to Las Garzas Bridge">Cómo llegar a Puente Las Garzas</span>
+                <span class="msi" style="font-size:18px;">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ESTADÍSTICAS
+══════════════════════════════════════ -->
+<section style="background:#f4f0ef; padding:40px 0 48px;">
+  <div class="inner-wide">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div class="eyebrow" style="justify-content:center;">
+        <span class="line"></span>
+        <span class="lbl" data-es="Estadísticas" data-en="Statistics">Estadísticas</span>
+        <span class="line"></span>
+      </div>
+      <h2 style="font-family:&#x27;Source Serif 4&#x27;,serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#1c1b1b;margin-bottom:6px;" data-es="Exploradores de Caballo de Agua" data-en="Caballo de Agua Explorers">Exploradores de Caballo de Agua</h2>
+      <p style="color:#5a5958;font-size:14px;max-width:420px;margin:0 auto;" data-es="Personas que han visitado este hito y escuchado su historia." data-en="People who have visited this site and listened to its story.">
+        Personas que han visitado este hito y escuchado su historia.
+      </p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="stats-toggle-btn" id="stats-toggle-caballo" onclick="toggleStatsCaballo()">
+        <span class="msi" style="font-size:18px;">bar_chart</span>
+        <span id="stats-toggle-text-caballo" data-es="Ver estadísticas" data-en="View statistics">Ver estadísticas</span>
+        <span class="msi arrow-icon" style="font-size:18px;">expand_more</span>
+      </button>
+    </div>
+
+    <div class="stats-container" id="stats-container-caballo">
+      <style>@media(min-width:640px){.stat-grid{grid-template-columns:repeat(3,1fr) !important;}}</style>
+      <div class="stat-grid" style="display:grid;grid-template-columns:1fr;gap:16px;">
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">groups</span>
+          <div class="stat-num" id="stat-caballo-visitas">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Visitas totales" data-en="Total Visits">Visitas totales</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">headphones</span>
+          <div class="stat-num" id="stat-caballo-audio-es">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Español" data-en="Plays in Spanish">Reproducciones en Español</p>
+        </div>
+        <div class="stat-card">
+          <span class="msi" style="color:#B48F32;font-size:28px;display:block;margin-bottom:8px;">public</span>
+          <div class="stat-num" id="stat-caballo-audio-en">—</div>
+          <p style="font-size:11px;color:#5a5958;margin-top:6px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;" data-es="Reproducciones en Inglés" data-en="Plays in English">Reproducciones en Inglés</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#5a5958;margin-top:16px;opacity:0.6;" data-es="Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio." data-en="Counters update each time someone visits the page or plays an audio.">
+        Los contadores se actualizan cada vez que alguien visita la página o reproduce un audio.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCRIPTS ── -->
+<script>
+// ── SINCRONIZACIÓN DE IDIOMA ──────────────────────────────────────────────
+var _lastLangCaballo = null;
+
+function applyLangCaballo(l) {
+  if (_lastLangCaballo === l) return;
+  _lastLangCaballo = l;
+  localStorage.setItem('audioTourLangCaballo', l);
+  document.documentElement.lang = l;
+
+  document.querySelectorAll('[data-es][data-en]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+
+  var pEs = document.getElementById('player-caballo-es');
+  var pEn = document.getElementById('player-caballo-en');
+  if (pEs && pEn) {
+    pEs.style.display = (l === 'es') ? 'block' : 'none';
+    pEn.style.display = (l === 'en') ? 'block' : 'none';
+  }
+}
+
+applyLangCaballo(localStorage.getItem('audioTourLangCaballo') || 'es');
+
+setInterval(function() {
+  var stored = localStorage.getItem('audioTourLangCaballo') || 'es';
+  if (stored !== _lastLangCaballo) applyLangCaballo(stored);
+}, 300);
+
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'audioTourLangCaballo' && (e.data.lang === 'es' || e.data.lang === 'en')) {
+    applyLangCaballo(e.data.lang);
+  }
+});
+
+window.setLangCaballo = applyLangCaballo;
+window.setAudioTourLanguageCaballo = applyLangCaballo;
+
+// ── ESTADÍSTICAS ──────────────────────────────────────────────────────────
+var STORAGE_KEY_CABALLO_VISITS   = 'caballo-visits';
+var STORAGE_KEY_CABALLO_PLAYS_ES = 'caballo-plays-es';
+var STORAGE_KEY_CABALLO_PLAYS_EN = 'caballo-plays-en';
+
+async function getCountCaballo(key) {
+  try { if (window.storage) { var r = await window.storage.get(key, true); return r ? parseInt(r.value)||0 : 0; } } catch(e) {}
+  return parseInt(localStorage.getItem(key)) || 0;
+}
+async function setCountCaballo(key, val) {
+  try { if (window.storage) { await window.storage.set(key, String(val), true); return; } } catch(e) {}
+  localStorage.setItem(key, String(val));
+}
+async function incrementCaballo(key) { var v = (await getCountCaballo(key)) + 1; await setCountCaballo(key, v); return v; }
+async function refreshStatsCaballo() {
+  document.getElementById('stat-caballo-visitas').textContent   = (await getCountCaballo(STORAGE_KEY_CABALLO_VISITS)).toLocaleString();
+  document.getElementById('stat-caballo-audio-es').textContent = (await getCountCaballo(STORAGE_KEY_CABALLO_PLAYS_ES)).toLocaleString();
+  document.getElementById('stat-caballo-audio-en').textContent = (await getCountCaballo(STORAGE_KEY_CABALLO_PLAYS_EN)).toLocaleString();
+}
+(async function() { await incrementCaballo(STORAGE_KEY_CABALLO_VISITS); await refreshStatsCaballo(); })();
+
+function toggleStatsCaballo() {
+  var container = document.getElementById('stats-container-caballo');
+  var btn = document.getElementById('stats-toggle-caballo');
+  var textEl = document.getElementById('stats-toggle-text-caballo');
+  var isOpen = container.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  var lang = localStorage.getItem('audioTourLangCaballo') || 'es';
+  textEl.setAttribute('data-es', isOpen ? 'Ocultar estadísticas' : 'Ver estadísticas');
+  textEl.setAttribute('data-en', isOpen ? 'Hide statistics' : 'View statistics');
+  textEl.textContent = textEl.getAttribute('data-' + lang);
+}
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+function fmt(s) {
+  if (isNaN(s) || !isFinite(s)) return '--:--';
+  var m = Math.floor(s/60), ss = Math.floor(s%60);
+  return m + ':' + String(ss).padStart(2,'0');
+}
+var playedOnceCaballo = { 'caballo-es': false, 'caballo-en': false };
+
+function togglePlay(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var icon  = document.getElementById('playicon-' + lang);
+  var other = lang === 'caballo-es' ? 'caballo-en' : 'caballo-es';
+  var otherAudio = document.getElementById('audio-' + other);
+  var otherIcon  = document.getElementById('playicon-' + other);
+  if (!audio.paused) {
+    audio.pause(); icon.textContent = 'play_arrow';
+  } else {
+    otherAudio.pause();
+    if (otherIcon) otherIcon.textContent = 'play_arrow';
+    audio.play().catch(function(e){ console.warn(e); });
+    icon.textContent = 'pause';
+    if (!playedOnceCaballo[lang]) {
+      playedOnceCaballo[lang] = true;
+      var key = lang === 'caballo-es' ? STORAGE_KEY_CABALLO_PLAYS_ES : STORAGE_KEY_CABALLO_PLAYS_EN;
+      incrementCaballo(key).then(refreshStatsCaballo);
+    }
+  }
+}
+function skip(lang, sec) {
+  var audio = document.getElementById('audio-' + lang);
+  audio.currentTime = Math.max(0, Math.min(audio.duration||0, audio.currentTime + sec));
+}
+function toggleRelato(lang) {
+  var box = document.getElementById('relato-' + lang);
+  var btn = document.getElementById('rbtn-' + lang);
+  var open = box.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  if (open) setTimeout(function(){ box.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 100);
+}
+['caballo-es','caballo-en'].forEach(function(lang) {
+  var audio = document.getElementById('audio-' + lang);
+  var prog  = document.getElementById('prog-' + lang);
+  var cur   = document.getElementById('cur-' + lang);
+  var dur   = document.getElementById('dur-' + lang);
+  if (!audio) return;
+  audio.addEventListener('loadedmetadata', function(){ dur.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function() {
+    cur.textContent = fmt(audio.currentTime);
+    if (audio.duration) {
+      var p = (audio.currentTime / audio.duration) * 100;
+      prog.value = p;
+      prog.style.setProperty('--prog', p + '%');
+    }
+  });
+  audio.addEventListener('ended', function(){ document.getElementById('playicon-' + lang).textContent = 'play_arrow'; });
+  prog.addEventListener('input', function(){ if (audio.duration) audio.currentTime = (prog.value/100)*audio.duration; });
+});
+</script>
+
